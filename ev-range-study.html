@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electric vehicle range study | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="Three prediction models compared on 353 electric vehicles, and what drives their range.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Electric vehicle range study | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="Three prediction models compared on 353 electric vehicles, and what drives their range.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head">
+<h1>What decides how far an electric car can go?</h1><p class="lead">I compared three prediction models on 353 electric vehicles sold in Europe, then looked at which features mattered most.</p><div class="actions"><a class="button" href="Publications/Prediction%20Models%20for%20EV%20Range%20Requirements.pdf">Read the full paper (PDF)</a></div></header>
+<figure><img class="wide-shot" src="assets/work/ev-battery-range.webp" width="1200" height="522" alt="Scatter plot of battery size against driving range. Range rises steadily with battery size."><figcaption>Bigger batteries go further, but cars with the same battery can differ by well over 100 km.</figcaption></figure>
+<div style="margin-top:3rem"><section class="part"><h2>The question</h2><div><p>Can a car&rsquo;s range be predicted from its specification, and which part of the specification matters most?</p></div></section>
+<section class="part"><h2>The data</h2><div><p>The Kaggle Electric Vehicle Dataset 2024: 353 vehicles with battery capacity, power, efficiency, drive type, top speed and prices for Germany, the Netherlands and the UK.</p></div></section>
+<section class="part"><h2>The method</h2><div><p>I trained linear regression, random forest and gradient boosting models in Python with scikit-learn. I tuned the settings by grid search and checked them with five-fold cross-validation.</p></div></section>
+<section class="part"><h2>What I found</h2><div><h3>Gradient boosting was the most accurate</h3><p>Its typical error was 10.0 km. Simple linear regression came close, at 13.6 km.</p><dl class="bars"><div><dt>Gradient boosting</dt><dd style="--v:0.647">10.0 km</dd></div><div><dt>Linear regression</dt><dd style="--v:0.883">13.6 km</dd></div><div><dt>Random forest</dt><dd style="--v:1.000">15.4 km</dd></div></dl><p class="cap">Typical prediction error (RMSE). Shorter is better.</p><h3>Two features did most of the work</h3><p>Power-to-weight ratio carried 45% of the model&rsquo;s importance and battery capacity 41%.</p><h3>Predicted range differs by type of car</h3><dl class="bars"><div><dt>Performance sports</dt><dd style="--v:1.000">432 km</dd></div><div><dt>Highway sedan</dt><dd style="--v:0.894">386 km</dd></div><div><dt>Luxury SUV</dt><dd style="--v:0.847">366 km</dd></div><div><dt>Urban compact</dt><dd style="--v:0.606">262 km</dd></div></dl></div></section>
+<section class="part"><h2>How far to trust it</h2><div><p>The best model explains 99% of the variation in range. Some of that is expected, because battery size and efficiency together largely determine range. The next useful test is on vehicles released after this dataset.</p><p>The paper also includes a charging demand model. Its target is an index I derived, so I treat that part as exploratory.</p></div></section>
+</div>
+<p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="uk-road-accidents.html">Next: which road accidents do the most harm</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+</body>
+</html>

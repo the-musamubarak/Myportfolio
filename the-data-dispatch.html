@@ -165,7 +165,10 @@ footer{border-top:1px solid var(--border);margin-top:5rem;padding:3rem 2rem;text
 
 /* ── RESPONSIVE ── */
 @media(max-width:860px){
-  .page-wrapper{grid-template-columns:1fr;gap:0}
+  .page-wrapper{grid-template-columns:minmax(0,1fr);gap:0}
+  .nav-links,.nav-tag{display:none}
+  .chart-body{grid-template-columns:minmax(0,1fr)!important}
+  table{display:block;overflow-x:auto}
   .hero-inner{grid-template-columns:1fr}
   .hero-thumb{display:none}
   .sidebar{display:none}
@@ -181,7 +184,7 @@ footer{border-top:1px solid var(--border);margin-top:5rem;padding:3rem 2rem;text
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="#" class="nav-logo">The Data Dispatch</a>
+    <a href="index.html" class="nav-logo">&larr; Musa Mubarak</a>
     <ul class="nav-links">
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#skills">Skills</a></li>
