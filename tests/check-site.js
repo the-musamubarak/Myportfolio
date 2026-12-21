@@ -48,6 +48,31 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
   }
   ok(await page.$('form[name=contact][data-netlify=true]'), 'contact form not set up for Netlify');
 
+  // Economy dashboard: complete live data, then each kind of failure. No real services are called.
+  const saved = JSON.parse(require('fs').readFileSync('assets/data/economy.json', 'utf8'));
+  for (const mode of ['live', 'down', 'partial']) {
+    const eco = await browser.newPage({ viewport: { width: 360, height: 800 } }); const errs = []; eco.on('pageerror', e => errs.push(e.message));
+    await eco.route('https://api.worldbank.org/**', r => {
+      if (mode === 'down') return r.abort();
+      const rows = [];
+      for (const i in saved.data) for (const c in saved.data[i]) for (const y in saved.data[i][c])
+        if (!(mode === 'partial' && c === 'GHA')) rows.push({ indicator: { id: i }, countryiso3code: c, date: y, value: i === 'FP.CPI.TOTL.ZG' && c === 'NGA' && y === '2025' ? 77.7 : saved.data[i][c][y] });
+      return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: [{ pages: 1, lastupdated: '2027-01-15' }, rows] });
+    });
+    await eco.route('https://open.er-api.com/**', r => mode === 'down' ? r.abort() : r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { rates: saved.rates, time_last_update_unix: 1800000000 } }));
+    await eco.goto(base + 'economy-dashboard.html'); await eco.waitForSelector('#board:not([hidden])');
+    const kpis = await eco.textContent('#kpis'), status = await eco.textContent('#status');
+    ok(kpis.includes('77.7%') === (mode === 'live'), `economy ${mode}: wrong data shown`);
+    ok(/copy saved on/.test(status) === (mode !== 'live'), `economy ${mode}: status is misleading: ${status}`);
+    if (mode === 'live') for (const c of ['NGA', 'GHA', 'KEN', 'ZAF', 'EGY']) for (const y of ['2000', '2010', '2015', '2020']) {
+      await eco.selectOption('#country', c); await eco.selectOption('#since', y);
+      const out = await eco.evaluate(() => document.querySelector('#board').innerHTML);
+      ok(!/NaN|undefined|Infinity/.test(out), `economy: bad output for ${c} from ${y}`);
+    }
+    ok(await eco.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `economy ${mode}: scrolls sideways`);
+    ok(!errs.length, `economy ${mode}: ${errs}`); await eco.close();
+  }
+
   await page.goto(base + 'food-price-tracker.html'); await page.waitForSelector('#tracker:not([hidden])');
   const rice = await page.textContent('#now'); await page.selectOption('#food', 'Eggs');
   const foods = await page.$$eval('#food option', o => o.map(x => x.value));
