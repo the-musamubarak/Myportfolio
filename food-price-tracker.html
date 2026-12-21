@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>Food price tracker for Borno and Yobe | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="Look up food prices in Borno and Yobe markets by food and state, from January 2019 to November 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Food price tracker for Borno and Yobe | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="Look up food prices in Borno and Yobe markets by food and state, from January 2019 to November 2026.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="c5">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head"><h1>Food price tracker for Borno and Yobe</h1><p class="lead">Choose a food to see how its price has changed and which markets were cheapest. Prices run to November 2026.</p></header>
+<p id="loading">Loading prices. This page needs JavaScript.</p>
+<div id="tracker" hidden>
+  <div class="controls"><label>Food <select id="food"></select></label><label>State <select id="state"><option value="Both">Borno and Yobe</option><option>Borno</option><option>Yobe</option></select></label></div>
+  <dl class="stats"><div><dt id="now-label"></dt><dd id="now"></dd></div><div><dt>Same markets, Sep to Nov, against a year earlier</dt><dd id="year"></dd></div><div><dt id="peak-label"></dt><dd id="peak"></dd></div></dl>
+  <p id="readout" aria-live="polite"></p>
+  <svg id="chart" viewBox="0 0 760 340" role="img" tabindex="0"></svg>
+  <p class="cap">The middle price across markets each month. Gaps mean fewer than four markets reported. The line can also move because different markets reported, so the yearly change above compares each market only with itself.</p>
+  <section class="market-table"><h2 id="markets-title"></h2><p>Average for September to November 2026, in markets with at least two monthly prices.</p>
+  <table><thead><tr><th scope="col">Market</th><th scope="col">State</th><th scope="col">Price</th></tr></thead><tbody id="markets"></tbody></table></section>
+</div>
+<section class="part" style="margin-top:3rem"><h2>About the prices</h2><div><p>Source: World Food Programme, through the <a href="https://data.humdata.org/dataset/wfp-food-prices-for-nigeria">Humanitarian Data Exchange</a> (CC BY-IGO). I cleaned the data and converted the units. This is a saved copy, not a live feed: the source is usually updated about once a month.</p><p><a href="food-prices.html">Read what the prices show</a></p></div></section>
+<p class="next"><a href="index.html#work">All selected work</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+<script src="assets/js/tracker.js"></script>
+</body>
+</html>
