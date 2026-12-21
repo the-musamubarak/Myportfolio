@@ -48,6 +48,17 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
   }
   ok(await page.$('form[name=contact][data-netlify=true]'), 'contact form not set up for Netlify');
 
+  await page.goto(base + 'food-price-tracker.html'); await page.waitForSelector('#tracker:not([hidden])');
+  const rice = await page.textContent('#now'); await page.selectOption('#food', 'Eggs');
+  const foods = await page.$$eval('#food option', o => o.map(x => x.value));
+  ok(foods.length === 15, 'tracker: expected 15 foods'); ok(await page.textContent('#now') !== rice, 'tracker: price does not change with food');
+  for (const f of foods) for (const st of ['Both', 'Borno', 'Yobe']) {
+    await page.selectOption('#food', f); await page.selectOption('#state', st);
+    const v = await page.evaluate(() => document.querySelector('#tracker').innerText + document.querySelector('#chart .line').getAttribute('d'));
+    ok(!/NaN|undefined|Infinity/.test(v) && (await page.$$('#markets tr')).length > 0, `tracker: bad output for ${f}, ${st}`);
+  }
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tracker: scrolls sideways once loaded');
+
   const plain = await browser.newPage({ javaScriptEnabled: false }); await plain.goto(base + 'index.html');
   const t = await plain.textContent('body'); ok(/Acknowledged/.test(t) && /919/.test(t), 'hero chart unlabelled without JavaScript');
   const calm = await browser.newPage({ reducedMotion: 'reduce' }); await calm.goto(base + 'index.html');

@@ -190,3 +190,31 @@ input, textarea { display: block; width: 100%; margin-top: .3rem; padding: .75re
 @media (max-width: 480px) { .bars div { grid-template-columns: 1fr; gap: .1rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .records rect, .records text, .card, .button, .face::after { transition: none; } }
 @media print { body { background: #fff; } .site-head, form, .records button { display: none; } }
+
+/* Food price pages */
+.lines { max-width: 46rem; } .lines svg, #chart { display: block; width: 100%; height: auto; }
+.lines text, #chart text { font: 400 14px var(--body); fill: var(--slate); }
+.lines .name { font-weight: 600; fill: var(--light); }
+.grid { stroke: var(--navy-3); } .hair { stroke: #60739b; }
+.line { fill: none; stroke: var(--m5); stroke-width: 2.5; stroke-linejoin: round; }
+#dot { fill: var(--violet); stroke: var(--navy); stroke-width: 2; }
+#chart { touch-action: pan-y; }
+pre { background: var(--navy-2); color: var(--light); padding: 1.2rem; border-radius: 6px; overflow-x: auto; font: 400 .87rem/1.6 var(--mono); margin-top: 1rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-bottom: 1.8rem; }
+.controls label { font-weight: 700; color: var(--light); }
+select { display: block; margin-top: .3rem; min-width: 13rem; padding: .7rem .8rem; font: inherit; color: var(--white); background: var(--navy-2); border: 1px solid #60739b; border-radius: 5px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 0 0 1.5rem; }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats dd { margin: 0; font: 700 clamp(1.3rem, 4vw, 2.1rem)/1.2 var(--head); color: var(--white); } .stats dt { font-size: .97rem; }
+#readout { color: var(--light); font-weight: 600; min-height: 1.6em; }
+@media (min-width: 900px) { #chart text { font-size: 11px; } }
+.change { width: 100%; max-width: 36rem; border-collapse: collapse; margin-top: 1rem; }
+.change th, .change td { padding: .6rem 0; border-top: 1px solid var(--navy-3); text-align: right; font-variant-numeric: tabular-nums; }
+.change th:first-child { text-align: left; } .change th { color: var(--light); }
+.market-table p { margin-bottom: 1rem; }
+.market-table th:last-child { text-align: right; padding-right: 0; }
+.market-table { margin-top: 2.5rem; } .market-table h2 { font-size: 1.4rem; margin-bottom: 1rem; }
+.market-table table { width: 100%; max-width: 40rem; border-collapse: collapse; }
+.market-table th, .market-table td { text-align: left; padding: .6rem .8rem .6rem 0; border-top: 1px solid var(--navy-3); }
+.market-table th { color: var(--light); } .market-table td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { #chart text { font-size: 25px; } .lines text { font-size: 22px; } select { min-width: 100%; } .controls label { width: 100%; } }
