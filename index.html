@@ -1,1145 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <base href="/">
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Musa Mubarak Abdulaziz | Data Analyst &amp; Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Musa Mubarak Abdulaziz: Power BI dashboards, Python data analysis, and web and desktop applications built for real businesses in Nigeria.">
-
-  <!--
-    - favicon
-  -->
-  <link rel="icon" href="./assets/images/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicon-16.png">
-  <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png">
-  <meta name="theme-color" content="#010717">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>Musa Mubarak Abdulaziz, data analyst</title>
+  <meta name="description" content="Data analyst in Abuja, Nigeria working in Power BI, SQL, Python and Excel. Dashboards, analysis and the software that collects the data.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Musa Mubarak | Data Analyst &amp; Full-Stack Developer">
+  <meta property="og:title" content="Musa Mubarak Abdulaziz, data analyst">
+  <meta property="og:description" content="Data analyst in Abuja, Nigeria working in Power BI, SQL, Python and Excel. Dashboards, analysis and the software that collects the data.">
   <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box" id="avatarImg" style="cursor: pointer;">
-          <img src="./THUMBNAIL/WhatsApp Image 2026-06-08 at 3.18.16 PM.jpeg" alt="Musa Mubarak Abdulaziz" width="80">
-        </figure>
-        
-        <!-- Image Zoom Modal -->
-        <div id="imageModal" class="image-modal" style="display: none;">
-          <span class="close">&times;</span>
-          <img class="modal-content" src="./THUMBNAIL/WhatsApp Image 2026-06-08 at 3.18.16 PM.jpeg" alt="Musa Mubarak Abdulaziz">
-        </div>
-
-        <div class="info-content">
-          <h1 class="name" title="Musa Mubarak Abdulaziz">Musa Mubarak Abdulaziz</h1>
-
-          <p class="title">Data Analyst | Full-Stack Developer</p>
-          
-          <p class="certification">Power BI Developer</p>
-
-          <p class="certification ceo-line"><a href="https://zorbittechnology.com.ng" target="_blank" rel="noopener">CEO, Zorbit Technology</a></p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box" style="color: hsl(45, 100%, 72%);">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:musamubarak350@gmail.com" class="contact-link" style="color: hsl(45, 100%, 72%); font-size: 12px; word-break: break-word;">musamubarak350@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box" style="color: hsl(45, 100%, 72%);">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+2347035062053" class="contact-link" style="color: hsl(45, 100%, 72%);">+2347035062053</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box" style="color: hsl(45, 100%, 72%);">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">LinkedIn</p>
-
-              <a href="https://www.linkedin.com/in/the-musamubarak/" target="_blank" class="contact-link" style="color: hsl(45, 100%, 72%); font-size: 12px; word-break: break-word;">linkedin.com/in/the-musamubarak</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box" style="color: hsl(45, 100%, 72%);">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address style="color: hsl(45, 100%, 72%);">Federal Capital Territory Abuja Nigeria</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="mailto:musamubarak350@gmail.com" class="social-link" style="color: hsl(45, 100%, 72%);">
-              <ion-icon name="mail-outline"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://x.com/Musamubarak_" target="_blank" class="social-link" style="color: hsl(45, 100%, 72%); font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center;">
-              X
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/the-musamubarak/" target="_blank" class="social-link" style="color: hsl(45, 100%, 72%);">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text" style="text-align: justify; line-height: 2.0; font-weight: bold;">
-          <p>
-            B.Sc. Graduate in Physics and Electronics from the Air Force Institute of Technology (AFIT), Kaduna. Certified by Google (Data Analytics Professional) and Microsoft (Power BI Data Analyst & Full-Stack Developer).
-          </p>
-
-          <p>
-            Results-driven Data Analyst & Full-Stack Developer with 2+ years of experience turning complex data into actionable insights through data analysis, interactive Power BI dashboards, and fully functional web and mobile applications. Specialized in Power BI, Python (Dash, Plotly), and React for building responsive, data-driven web applications and intuitive user interfaces. Delivered 68+ projects with a 98% client satisfaction rate across Education, Business, and Public Policy sectors. Published apps on Google Play Store with extensive experience designing and deploying client websites. Certified by Microsoft, Google, IBM, and NITDA.
-          </p>
-        </section>
-
-        <!--
-          - featured case study
-        -->
-
-        <section class="featured-case">
-
-          <h3 class="h3 featured-case-heading">Featured case study</h3>
-
-          <a class="featured-case-card content-card" href="./case-study-sumc.html">
-            <div class="featured-case-icon">
-              <ion-icon name="cube-outline"></ion-icon>
-            </div>
-            <div class="featured-case-body">
-              <p class="featured-case-tag">Case study &middot; Inventory &amp; sales software</p>
-              <h4 class="h4 featured-case-title">From paper ledgers to an offline inventory system</h4>
-              <p class="featured-case-text">
-                How a security doors and wallpaper shop in Panteka, Kaduna moved from paper books to one offline desktop app: live stock, customer debts, profit and reports, with peace of mind for the owner.
-              </p>
-              <span class="featured-case-link">Read the case study <ion-icon name="arrow-forward-outline"></ion-icon></span>
-            </div>
-          </a>
-
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">My profession</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="analytics icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Data Analytics & Visualization</h4>
-
-                <p class="service-item-text" style="text-align: justify;">
-                  My expertise involves extracting valuable insights from unstructured and sophisticated datasets via interactive dashboards, KPI reports, and story-telling, utilizing Power BI, Python (Plotly/Dash), and Tableau.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web Development</h4>
-
-                <p class="service-item-text" style="text-align: justify;">
-                  Involves designing and developing fully functional web applications that include a responsive front-end using React & vanilla JS and back-end via Node.js/Express & SQLite.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Mobile App Development</h4>
-
-                <p class="service-item-text" style="text-align: justify;">
-                  Develops multi-functional mobile apps for Android platforms using React with published apps available on Google Play store for practical usage.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="research icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Research & Reporting</h4>
-
-                <p class="service-item-text" style="text-align: justify;">
-                  Structured data analytics and reporting in Education, Business, and Public Policy domains involving converting vague business questions into factual findings/reports.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card">
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Okafor Samuel" width="60">
-                </figure>
-
-                <h4 class="h4 testimonials-item-title">Okafor Samuel</h4>
-
-                <p style="font-size: 0.875rem; color: var(--light-gray); margin-bottom: 8px;">(Web Development, Enugu)</p>
-
-                <div class="testimonials-text">
-                  <p>
-                    The company required a complete re-design of our website along with a back-end to manage bookings. Musa did an outstanding job from the User Interface design to building the database system. The website is sleek and loads fast; even the mobile version works flawlessly. Great communication all throughout. I give it a 8/10 rating.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card">
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-2.png" alt="Aisha Mahmoud" width="60">
-                </figure>
-
-                <h4 class="h4 testimonials-item-title">Aisha Mahmoud</h4>
-
-                <p style="font-size: 0.875rem; color: var(--light-gray); margin-bottom: 8px;">(Research & Reporting, Kaduna)</p>
-
-                <div class="testimonials-text">
-                  <p>
-                    We commissioned Musa for a public sector data analysis project. He delivered a thorough, well-structured report with clear visualizations that helped our team present findings to stakeholders confidently. His background in both data and development makes him uniquely versatile. Very satisfied with the outcome.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card">
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-3.png" alt="Fatima Usman" width="60">
-                </figure>
-
-                <h4 class="h4 testimonials-item-title">Fatima Usman</h4>
-
-                <p style="font-size: 0.875rem; color: var(--light-gray); margin-bottom: 8px;">(Academic Research Writing, Zaria)</p>
-
-                <div class="testimonials-text">
-                  <p>
-                    I hired Musa to assist with a research report on technology adoption in Nigeria's public sector. He produced a detailed, well-cited document with clean data visualizations that significantly strengthened our findings. His ability to combine rigorous research with clear writing is rare. I will be returning for future projects without hesitation.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card">
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Micheal Stan" width="60">
-                </figure>
-
-                <h4 class="h4 testimonials-item-title">Micheal Stan</h4>
-
-                <p style="font-size: 0.875rem; color: var(--light-gray); margin-bottom: 8px;">(Upwork – Football League Performance Analytics)</p>
-
-                <div class="testimonials-text">
-                  <p>
-                    Musa was hired by me via Upwork to create a dashboard for analyzing football league performance with predictions of the match outcome. Predictive models for outcomes of matches and valuations of players were created by Musa based on machine learning. In addition, Musa provided a detailed report that accompanied his work. 
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title></h4>
-
-                            <div data-modal-text>
-
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-
-        <!--
-          - certifications
-        -->
-
-        <section class="certifications">
-
-          <h3 class="h3 certifications-title">Certifications</h3>
-
-          <ul class="certifications-list">
-
-            <li class="certifications-item">
-              <div class="cert-content">
-                <h4 class="h4 cert-name">Power BI Data Analyst Professional</h4>
-                <p class="cert-issuer">Microsoft</p>
-                <p class="cert-date">June 2, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/specialization/RP1Q3B46Y2OB?utm_source%3Dandroid%26utm_medium%3Dcertificate%26utm_content%3Dcert_image%26utm_campaign%3Dsharing_cta%26utm_product%3Ds12n" target="_blank" class="cert-verify-link">Verify Certificate →</a>
-              </div>
-            </li>
-
-            <li class="certifications-item">
-              <div class="cert-content">
-                <h4 class="h4 cert-name">Data Analytics Professional</h4>
-                <p class="cert-issuer">Google</p>
-                <p class="cert-date">May 16, 2025</p>
-                <a href="https://www.coursera.org/account/accomplishments/specialization/NDLHV17DOBUS?utm_source%3Dandroid%26utm_medium%3Dcertificate%26utm_content%3Dcert_image%26utm_campaign%3Dsharing_cta%26utm_product%3Ds12n" target="_blank" class="cert-verify-link">Verify Certificate →</a>
-              </div>
-            </li>
-
-            <li class="certifications-item">
-              <div class="cert-content">
-                <h4 class="h4 cert-name">Full-Stack Developer</h4>
-                <p class="cert-issuer">Microsoft</p>
-                <p class="cert-date">October 24, 2025</p>
-                <a href="https://www.coursera.org/account/accomplishments/specialization/NAMM2H01UD6Y?utm_source%3Dandroid%26utm_medium%3Dcertificate%26utm_content%3Dcert_image%26utm_campaign%3Dsharing_cta%26utm_product%3Ds12n" target="_blank" class="cert-verify-link">Verify Certificate →</a>
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Work Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Data Analyst & Python Instructor</h4>
-
-              <span>Aptech Kaduna, Nigeria | Jan 2026 – Present</span>
-
-              <p class="timeline-text">
-                Train students in Python programming, data analytics, and data visualization through hands-on, project-based learning using tools such as Excel, Power BI, Tableau, and Python libraries. Develop, clean, and analyze datasets to create interactive dashboards and automated reports.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">National Youth Service Corps (N.Y.S.C)</h4>
-
-              <span>NITDA, Abuja | Jan 2025 - Dec 2025</span>
-
-              <p class="timeline-text">
-                Supported Nigeria's digital transformation initiatives through comprehensive data analysis of technology adoption metrics and implementation strategies. Analyzed government digitalization datasets to identify trends, patterns, and insights in public sector technology usage using statistical analysis and database management techniques.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Data Analyst & Research Specialist (Freelance)</h4>
-
-              <span>Self-Employed, Abuja | Jul 2024 – Present</span>
-
-              <p class="timeline-text">
-                Delivered 68+ data analysis and research projects across education, business, and public policy sectors with 98% client satisfaction rate. Built interactive dashboards and web applications using Python (Dash, Plotly) and frontend technologies for data visualization and reporting, enhancing business intelligence and supporting data-driven decision making.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Air Force Institute of Technology</h4>
-
-              <span>Jan 2019 - Jan 2024</span>
-
-              <p class="timeline-text">
-                B.Sc. in Physics and Electronics. A comprehensive program combining theoretical physics foundations with practical electronics engineering applications, preparing graduates for careers in data science, engineering, and technology sectors.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Federal Government College</h4>
-
-              <span>Oct 2012 - Jul 2018</span>
-
-              <p class="timeline-text">
-                High School Diploma in Physical Science. Completed advanced coursework in Physics, Chemistry, and Mathematics, providing a strong foundation for undergraduate studies in STEM disciplines.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list skills-chips content-card">
-            <li class="skill-chip">Power BI</li>
-            <li class="skill-chip">Python</li>
-            <li class="skill-chip">Data Analytics</li>
-            <li class="skill-chip">React</li>
-            <li class="skill-chip">SQL</li>
-            <li class="skill-chip">Tableau</li>
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>Dashboard</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Applications</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web development</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Publications</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>Dashboard</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Applications</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web development</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Publications</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item insurance insurance-dashboard-actions active" data-filter-item data-category="dashboard">
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiYzQ0YjdkZTgtMjExNi00MjU0LTk0YzYtMmM2MDhmYmU1ZGM0IiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&embedImagePlaceholder=true&pageName=732b15e505165348cb75" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="shield-checkmark-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/Screenshot 2026-08-07 142015.png" alt="Insurance Dashboard" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Insurance Dashboard</h3>
-
-                <p class="project-category">Dashboard</p>
-              </a>
-              <div class="netflix-dashboard-buttons">
-                <button onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiYzQ0YjdkZTgtMjExNi00MjU0LTk0YzYtMmM2MDhmYmU1ZGM0IiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&embedImagePlaceholder=true&pageName=732b15e505165348cb75', '_blank')">VIEW DASHBOARD</button>
-              </div>
-            </li>
-
-            <li class="project-item nitda nitda-dashboard-actions active" data-filter-item data-category="dashboard">
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiYzQ3MTAyODMtY2NjNC00YjBmLWFiNDAtZjhmMmQzODYxNTFlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&amp;embedImagePlaceholder=true" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/nitda 2.png" alt="NITDA Dashboard" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">NITDA Dashboard</h3>
-
-                <p class="project-category">Dashboard</p>
-              </a>
-              <div class="netflix-dashboard-buttons">
-                <button onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiYzQ3MTAyODMtY2NjNC00YjBmLWFiNDAtZjhmMmQzODYxNTFlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&amp;embedImagePlaceholder=true', '_blank')">VIEW DASHBOARD</button>
-                <button onclick="window.open('./nitda-report.html', '_blank')">VIEW REPORT</button>
-              </div>
-            </li>
-
-            <li class="project-item uk-accident uk-accident-dashboard-actions active" data-filter-item data-category="dashboard">
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiMDU3MDAxOGItYjg1MS00NDQ5LTkyNGYtMGRkM2U0MThhOWFhIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/UK ACCIDENT .png" alt="UK Accident" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">UK Accident</h3>
-
-                <p class="project-category">Dashboard</p>
-              </a>
-              <div class="netflix-dashboard-buttons">
-                <button onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiMDU3MDAxOGItYjg1MS00NDQ5LTkyNGYtMGRkM2U0MThhOWFhIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9', '_blank')">VIEW DASHBOARD</button>
-                <button onclick="window.open('./uk-accident-report.html', '_blank')">VIEW REPORT</button>
-              </div>
-            </li>
-
-            <li class="project-item supermarket supermarket-dashboard-actions active" data-filter-item data-category="dashboard">
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiMmI2OTgxZDAtNmVkMi00YTNmLTk3MWMtNjgwZTRlYjM3MWI2IiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="cart-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/Screenshot 2026-07-21 145415.png" alt="Supermarket Dashboard" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Supermarket Dashboard</h3>
-
-                <p class="project-category">Dashboard</p>
-              </a>
-              <div class="netflix-dashboard-buttons">
-                <button onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiMmI2OTgxZDAtNmVkMi00YTNmLTk3MWMtNjgwZTRlYjM3MWI2IiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9', '_blank')">VIEW DASHBOARD</button>
-              </div>
-            </li>
-
-            <li class="project-item fitness fitness-dashboard-actions active" data-filter-item data-category="dashboard">
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiZDc2ZTg3ZmYtYTMyYi00ODkxLTgxMzgtNGIyODAwOGVmOWJlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="pulse-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/Screenshot 2026-07-21 142642.png" alt="Fitness Dashboard" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Fitness Dashboard</h3>
-
-                <p class="project-category">Dashboard</p>
-              </a>
-              <div class="netflix-dashboard-buttons">
-                <button onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiZDc2ZTg3ZmYtYTMyYi00ODkxLTgxMzgtNGIyODAwOGVmOWJlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9', '_blank')">VIEW DASHBOARD</button>
-              </div>
-            </li>
-
-            <li class="project-item netflix netflix-dashboard-actions active" data-filter-item data-category="dashboard">
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiYTliODgwZmItODcyMS00YjQ2LWFkOGItMTU2YWY2M2FjNWJkIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&embedImagePlaceholder=true&pageName=966aaac38ad6d6cd3d99" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/netflix-thumbnail.png" alt="Netflix Analysis" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Netflix Analysis</h3>
-
-                <p class="project-category">Dashboard</p>
-              </a>
-              <div class="netflix-dashboard-buttons">
-                <button onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiYTliODgwZmItODcyMS00YjQ2LWFkOGItMTU2YWY2M2FjNWJkIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&embedImagePlaceholder=true&pageName=966aaac38ad6d6cd3d99', '_blank')">VIEW DASHBOARD</button>
-                <button onclick="window.open('./netflix-report.html', '_blank')">VIEW REPORT</button>
-              </div>
-            </li>
-
-            <li class="project-item spotify spotify-dashboard-actions active" data-filter-item data-category="dashboard">
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiOGZhM2MwZTYtMzBmZi00MmU2LWI0YzMtMGYzMWZmYTVkMWNlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/spotify thumbnail .png" alt="Spotify Analysis" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Spotify Analysis</h3>
-
-                <p class="project-category">Dashboard</p>
-              </a>
-              <div class="netflix-dashboard-buttons">
-                <button onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiOGZhM2MwZTYtMzBmZi00MmU2LWI0YzMtMGYzMWZmYTVkMWNlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9', '_blank')">VIEW DASHBOARD</button>
-                <button onclick="window.open('./spotify-report.html', '_blank')">VIEW REPORT</button>
-              </div>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://linkrite.netlify.app/" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/linkrite.png" alt="LinkRite" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">LinkRite</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://universalskillacademy.com/" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/skill academy.png" alt="Universal Skill Academy" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Universal Skill Academy</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="./case-study-sumc.html">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/case-studies/sumc/02-dashboard.png" alt="SUMC inventory and sales system" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">SUMC Inventory &amp; Sales System</h3>
-
-                <p class="project-category">Applications &middot; Case study</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="https://play.google.com/store/apps/details?id=com.deencompanion.app" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/unnamed.webp" alt="Deen Companion" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Deen Companion</h3>
-
-                <p class="project-category">Applications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="publications">
-              <a href="./Publications/Prediction Models for EV Range Requirements.pdf" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/ev .jpg" alt="Prediction Models for EV Range Requirements" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Prediction Models for EV Range Requirements</h3>
-
-                <p class="project-category">Publications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="publications">
-              <a href="./Publications/My Final Year Project.pdf" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./THUMBNAIL/My Final Year Project.jpg" alt="My Final Year Project" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">My Final Year Project</h3>
-
-                <p class="project-category">Publications</p>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #BLOG
-      -->
-
-      <article class="blog" data-page="blog">
-
-        <header>
-          <h2 class="h2 article-title">Blog</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a class="blog-coming-soon" aria-disabled="true" tabindex="-1" role="link">
-
-                <figure class="blog-banner-box">
-                  <img src="./THUMBNAIL/dashboard-deliverable.png" alt="The Dashboard Isn't the Deliverable" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Data Analytics</p>
-
-                    <span class="dot"></span>
-
-                    <time>Coming soon</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">The Dashboard Isn't the Deliverable</h3>
-
-                  <p class="blog-text">
-                    Your insight is the real deliverable. Learn why focusing on actionable insights rather than beautiful dashboards transforms analytics impact.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="./powerbi-dispatch-dax.html">
-
-                <figure class="blog-banner-box">
-                  <img src="./THUMBNAIL/the power bi dispatch.png" alt="Time Intelligence in DAX" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Power BI</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2026-06-09">June 9, 2026</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Time Intelligence in DAX</h3>
-
-                  <p class="blog-text">
-                    Practical time-intelligence patterns in DAX for Power BI reports.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="./the-data-dispatch.html">
-
-                <figure class="blog-banner-box">
-                  <img src="./THUMBNAIL/the data dispatch.png" alt="Becoming a Successful Data Analyst" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Data Analytics</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2026-06-09">June 9, 2026</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Becoming a Successful Data Analyst</h3>
-
-                  <p class="blog-text">
-                    A practical roadmap for building a career as a data analyst.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.5761156227826!2d7.386500074444556!3d9.076477190756764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104b456f5c7c0001%3A0x1234567890abcdef!2sLokogoma%2C%20Abuja%20900108%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1718087654321"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" method="POST" name="contact" class="form" data-form netlify netlify-honeypot="bot-field">
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <!-- Netlify spam protection (hidden) -->
-            <input type="hidden" name="bot-field">
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap intro">
+  <div>
+    <h1>Musa Mubarak Abdulaziz <span>Data analyst. I turn messy records into decisions.</span></h1>
+    <p class="lead">I work in Power BI, SQL, Python and Excel. When the data is still on paper, I build the system that captures it.</p>
+    <div class="actions"><a class="button" href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">Download CV</a><a class="button quiet" href="mailto:musamubarak350@gmail.com">Email me</a></div>
+  </div>
+  <figure class="records">
+    <svg viewBox="0 0 424 342" role="img" aria-label="3,000 sample dispatches by status: acknowledged 919, pending 703, sent 619, returned 448, processing 311">
+<g class="s1"><text x="0" y="16">Acknowledged 919</text><rect x="0" y="24" width="16" height="16" rx="2"/><rect x="0" y="42" width="16" height="16" rx="2"/><rect x="18" y="24" width="16" height="16" rx="2"/><rect x="18" y="42" width="16" height="16" rx="2"/><rect x="36" y="24" width="16" height="16" rx="2"/><rect x="36" y="42" width="16" height="16" rx="2"/><rect x="54" y="24" width="16" height="16" rx="2"/><rect x="54" y="42" width="16" height="16" rx="2"/><rect x="72" y="24" width="16" height="16" rx="2"/><rect x="72" y="42" width="16" height="16" rx="2"/><rect x="90" y="24" width="16" height="16" rx="2"/><rect x="90" y="42" width="16" height="16" rx="2"/><rect x="108" y="24" width="16" height="16" rx="2"/><rect x="108" y="42" width="16" height="16" rx="2"/><rect x="126" y="24" width="16" height="16" rx="2"/><rect x="126" y="42" width="16" height="16" rx="2"/><rect x="144" y="24" width="16" height="16" rx="2"/><rect x="144" y="42" width="16" height="16" rx="2"/><rect x="162" y="24" width="16" height="16" rx="2"/><rect x="162" y="42" width="16" height="16" rx="2"/><rect x="180" y="24" width="16" height="16" rx="2"/><rect x="180" y="42" width="16" height="16" rx="2"/><rect x="198" y="24" width="16" height="16" rx="2"/><rect x="198" y="42" width="16" height="16" rx="2"/><rect x="216" y="24" width="16" height="16" rx="2"/><rect x="216" y="42" width="16" height="16" rx="2"/><rect x="234" y="24" width="16" height="16" rx="2"/><rect x="234" y="42" width="16" height="16" rx="2"/><rect x="252" y="24" width="16" height="16" rx="2"/><rect x="252" y="42" width="16" height="16" rx="2"/><rect x="270" y="24" width="16" height="16" rx="2"/><rect x="270" y="42" width="16" height="16" rx="2"/><rect x="288" y="24" width="16" height="16" rx="2"/><rect x="288" y="42" width="16" height="16" rx="2"/><rect x="306" y="24" width="16" height="16" rx="2"/><rect x="306" y="42" width="16" height="16" rx="2"/><rect x="324" y="24" width="16" height="16" rx="2"/><rect x="324" y="42" width="16" height="16" rx="2"/><rect x="342" y="24" width="16" height="16" rx="2"/><rect x="342" y="42" width="16" height="16" rx="2"/><rect x="360" y="24" width="16" height="16" rx="2"/><rect x="360" y="42" width="16" height="16" rx="2"/><rect x="378" y="24" width="16" height="16" rx="2"/><rect x="378" y="42" width="16" height="16" rx="2"/><rect x="396" y="24" width="16" height="16" rx="2"/><rect x="396" y="42" width="16" height="16" rx="2"/></g>
+<g class="s2"><text x="0" y="86">Pending 703</text><rect x="0" y="94" width="16" height="16" rx="2"/><rect x="0" y="112" width="16" height="16" rx="2"/><rect x="18" y="94" width="16" height="16" rx="2"/><rect x="18" y="112" width="16" height="16" rx="2"/><rect x="36" y="94" width="16" height="16" rx="2"/><rect x="36" y="112" width="16" height="16" rx="2"/><rect x="54" y="94" width="16" height="16" rx="2"/><rect x="54" y="112" width="16" height="16" rx="2"/><rect x="72" y="94" width="16" height="16" rx="2"/><rect x="72" y="112" width="16" height="16" rx="2"/><rect x="90" y="94" width="16" height="16" rx="2"/><rect x="90" y="112" width="16" height="16" rx="2"/><rect x="108" y="94" width="16" height="16" rx="2"/><rect x="108" y="112" width="16" height="16" rx="2"/><rect x="126" y="94" width="16" height="16" rx="2"/><rect x="126" y="112" width="16" height="16" rx="2"/><rect x="144" y="94" width="16" height="16" rx="2"/><rect x="144" y="112" width="16" height="16" rx="2"/><rect x="162" y="94" width="16" height="16" rx="2"/><rect x="162" y="112" width="16" height="16" rx="2"/><rect x="180" y="94" width="16" height="16" rx="2"/><rect x="180" y="112" width="16" height="16" rx="2"/><rect x="198" y="94" width="16" height="16" rx="2"/><rect x="198" y="112" width="16" height="16" rx="2"/><rect x="216" y="94" width="16" height="16" rx="2"/><rect x="216" y="112" width="16" height="16" rx="2"/><rect x="234" y="94" width="16" height="16" rx="2"/><rect x="234" y="112" width="16" height="16" rx="2"/><rect x="252" y="94" width="16" height="16" rx="2"/><rect x="252" y="112" width="16" height="16" rx="2"/><rect x="270" y="94" width="16" height="16" rx="2"/><rect x="270" y="112" width="16" height="16" rx="2"/><rect x="288" y="94" width="16" height="16" rx="2"/><rect x="288" y="112" width="16" height="16" rx="2"/><rect x="306" y="94" width="16" height="16" rx="2"/></g>
+<g class="s3"><text x="0" y="156">Sent 619</text><rect x="0" y="164" width="16" height="16" rx="2"/><rect x="0" y="182" width="16" height="16" rx="2"/><rect x="18" y="164" width="16" height="16" rx="2"/><rect x="18" y="182" width="16" height="16" rx="2"/><rect x="36" y="164" width="16" height="16" rx="2"/><rect x="36" y="182" width="16" height="16" rx="2"/><rect x="54" y="164" width="16" height="16" rx="2"/><rect x="54" y="182" width="16" height="16" rx="2"/><rect x="72" y="164" width="16" height="16" rx="2"/><rect x="72" y="182" width="16" height="16" rx="2"/><rect x="90" y="164" width="16" height="16" rx="2"/><rect x="90" y="182" width="16" height="16" rx="2"/><rect x="108" y="164" width="16" height="16" rx="2"/><rect x="108" y="182" width="16" height="16" rx="2"/><rect x="126" y="164" width="16" height="16" rx="2"/><rect x="126" y="182" width="16" height="16" rx="2"/><rect x="144" y="164" width="16" height="16" rx="2"/><rect x="144" y="182" width="16" height="16" rx="2"/><rect x="162" y="164" width="16" height="16" rx="2"/><rect x="162" y="182" width="16" height="16" rx="2"/><rect x="180" y="164" width="16" height="16" rx="2"/><rect x="180" y="182" width="16" height="16" rx="2"/><rect x="198" y="164" width="16" height="16" rx="2"/><rect x="198" y="182" width="16" height="16" rx="2"/><rect x="216" y="164" width="16" height="16" rx="2"/><rect x="216" y="182" width="16" height="16" rx="2"/><rect x="234" y="164" width="16" height="16" rx="2"/><rect x="234" y="182" width="16" height="16" rx="2"/><rect x="252" y="164" width="16" height="16" rx="2"/><rect x="252" y="182" width="16" height="16" rx="2"/><rect x="270" y="164" width="16" height="16" rx="2"/></g>
+<g class="s4"><text x="0" y="226">Returned 448</text><rect x="0" y="234" width="16" height="16" rx="2"/><rect x="0" y="252" width="16" height="16" rx="2"/><rect x="18" y="234" width="16" height="16" rx="2"/><rect x="18" y="252" width="16" height="16" rx="2"/><rect x="36" y="234" width="16" height="16" rx="2"/><rect x="36" y="252" width="16" height="16" rx="2"/><rect x="54" y="234" width="16" height="16" rx="2"/><rect x="54" y="252" width="16" height="16" rx="2"/><rect x="72" y="234" width="16" height="16" rx="2"/><rect x="72" y="252" width="16" height="16" rx="2"/><rect x="90" y="234" width="16" height="16" rx="2"/><rect x="90" y="252" width="16" height="16" rx="2"/><rect x="108" y="234" width="16" height="16" rx="2"/><rect x="108" y="252" width="16" height="16" rx="2"/><rect x="126" y="234" width="16" height="16" rx="2"/><rect x="126" y="252" width="16" height="16" rx="2"/><rect x="144" y="234" width="16" height="16" rx="2"/><rect x="144" y="252" width="16" height="16" rx="2"/><rect x="162" y="234" width="16" height="16" rx="2"/><rect x="162" y="252" width="16" height="16" rx="2"/><rect x="180" y="234" width="16" height="16" rx="2"/><rect x="180" y="252" width="16" height="16" rx="2"/></g>
+<g class="s5"><text x="0" y="296">Processing 311</text><rect x="0" y="304" width="16" height="16" rx="2"/><rect x="0" y="322" width="16" height="16" rx="2"/><rect x="18" y="304" width="16" height="16" rx="2"/><rect x="18" y="322" width="16" height="16" rx="2"/><rect x="36" y="304" width="16" height="16" rx="2"/><rect x="36" y="322" width="16" height="16" rx="2"/><rect x="54" y="304" width="16" height="16" rx="2"/><rect x="54" y="322" width="16" height="16" rx="2"/><rect x="72" y="304" width="16" height="16" rx="2"/><rect x="72" y="322" width="16" height="16" rx="2"/><rect x="90" y="304" width="16" height="16" rx="2"/><rect x="90" y="322" width="16" height="16" rx="2"/><rect x="108" y="304" width="16" height="16" rx="2"/><rect x="108" y="322" width="16" height="16" rx="2"/><rect x="126" y="304" width="16" height="16" rx="2"/><rect x="126" y="322" width="16" height="16" rx="2"/></g>
+</svg>
+    <figcaption>Sample data from my file-tracking dashboard. Each square is about 20 dispatches. Pending and processing make up a third: those are still waiting on someone.</figcaption>
+    <button class="button quiet" type="button" hidden></button>
+  </figure>
+</div>
+
+<section class="band tint" id="work"><div class="wrap">
+<h2>Selected work</h2>
+<article class="project c1">
+  <a class="shot" href="nitda-file-tracking.html" tabindex="-1" aria-hidden="true"><img src="assets/work/nitda-dashboard.webp" width="891" height="504" alt=""></a>
+  <div><span class="sample">Sample data</span>
+    <h3><a href="nitda-file-tracking.html">Where do 3,000 project files get stuck?</a></h3>
+    <p>A Power BI dashboard that follows files between departments, modelled on NITDA&rsquo;s project office. In the sample, one dispatch in three is still pending or processing.</p>
+    <ul class="tools"><li>Power BI</li><li>DAX</li></ul>
+  </div>
+</article>
+
+<article class="project c2">
+  <a class="shot" href="case-study-sumc.html" tabindex="-1" aria-hidden="true"><img src="assets/case-studies/sumc/02-dashboard.png" width="1265" height="708" alt="" loading="lazy"></a>
+  <div>
+    <h3><a href="case-study-sumc.html">From paper ledgers to live stock, debt and profit</a></h3>
+    <p>A security doors shop in Kaduna ran on paper. I designed and built the offline system that now records its sales, stock and customer debts, and reports on them.</p>
+    <ul class="tools"><li>Electron</li><li>React</li><li>TypeScript</li><li>SQLite</li></ul>
+  </div>
+</article>
+
+<article class="project c3">
+  <a class="shot" href="ev-range-study.html" tabindex="-1" aria-hidden="true"><img src="assets/work/ev-battery-range.webp" width="1200" height="522" alt="" loading="lazy"></a>
+  <div>
+    <h3><a href="ev-range-study.html">What decides how far an electric car can go?</a></h3>
+    <p>I compared three models on 353 vehicles. Power-to-weight ratio and battery capacity made up 86% of what the best model relied on.</p>
+    <ul class="tools"><li>Python</li><li>scikit-learn</li></ul>
+  </div>
+</article>
+
+<article class="project c4">
+  <a class="shot" href="uk-road-accidents.html" tabindex="-1" aria-hidden="true"><img src="assets/work/uk-dashboard.webp" width="1021" height="435" alt="" loading="lazy"></a>
+  <div>
+    <h3><a href="uk-road-accidents.html">Which road accidents do the most harm?</a></h3>
+    <p>A dashboard covering 418,000 casualties. Fatal and serious accidents account for about one casualty in six.</p>
+    <ul class="tools"><li>Power BI</li><li>DAX</li></ul>
+  </div>
+</article>
+
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
+<h2>About</h2>
+<div class="split">
+  <div class="face"><img src="assets/work/musa.webp" width="640" height="686" alt="Musa Mubarak Abdulaziz" loading="lazy"></div>
+  <div>
+    <div class="about-text">
+      <p>I&rsquo;m a data analyst with a degree in Physics and Electronics. I analyse data and build dashboards for clients, and spent 2026 teaching Python and data analytics at Aptech Kaduna.</p>
+      <p>I also write software. That means I understand where data comes from, why it arrives broken, and how to fix the process that produces it.</p>
     </div>
+    <h3>Experience</h3>
+    <ol class="jobs">
+      <li><h3>Data Analyst and Python Instructor, Aptech Kaduna</h3><span class="when">January to November 2026</span><p>I taught Python, Excel, Power BI and Tableau through hands-on projects, taking learners from raw data to a finished report.</p></li>
+      <li><h3>National Youth Service, NITDA, Abuja</h3><span class="when">January to December 2025</span><p>I analysed technology adoption and government digitalisation data for Nigeria&rsquo;s information technology agency.</p></li>
+      <li><h3>Freelance data analyst and researcher</h3><span class="when">March 2023 to present</span><p>I deliver analysis, dashboards and web applications for education, business and public policy clients. I also run <a href="https://zorbittechnology.com.ng">Zorbit Technology</a>, where I build software such as the SUMC system.</p></li>
+    </ol>
+    <h3>Education</h3>
+    <ol class="jobs"><li><h3>B.Sc. Physics and Electronics, Air Force Institute of Technology, Kaduna</h3><span class="when">2019 to 2024</span></li></ol>
+  </div>
+</div>
+<h2 style="margin:2rem 0 1rem">Certificates</h2>
+<table class="rows"><tbody>
+<tr><th scope="row">Power BI Data Analyst Professional</th><td>Microsoft, June 2, 2026</td><td><a href="https://www.coursera.org/account/accomplishments/specialization/RP1Q3B46Y2OB">Verify</a></td></tr>
+<tr><th scope="row">Data Analytics Professional</th><td>Google, May 16, 2025</td><td><a href="https://www.coursera.org/account/accomplishments/specialization/NDLHV17DOBUS">Verify</a></td></tr>
+<tr><th scope="row">Full-Stack Developer</th><td>Microsoft, October 24, 2025</td><td><a href="https://www.coursera.org/account/accomplishments/specialization/NAMM2H01UD6Y">Verify</a></td></tr>
+</tbody></table>
+</div></section>
 
-  </main>
+<section class="band tint"><div class="wrap">
+<h2>More work</h2>
+<ul class="cards">
+<li class="card c1"><img src="assets/work/insurance.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Motor insurance</h3><p>Policies, risk and claims in Power BI</p><p class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiYzQ0YjdkZTgtMjExNi00MjU0LTk0YzYtMmM2MDhmYmU1ZGM0IiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&amp;embedImagePlaceholder=true&amp;pageName=732b15e505165348cb75">Dashboard</a></p></div></li>
+<li class="card c2"><img src="assets/work/supermarket.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Supermarket sales</h3><p>Product and order analysis in Power BI</p><p class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiMmI2OTgxZDAtNmVkMi00YTNmLTk3MWMtNjgwZTRlYjM3MWI2IiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9">Dashboard</a></p></div></li>
+<li class="card c3"><img src="assets/work/gym.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Gym performance</h3><p>Member activity and engagement in Power BI</p><p class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiZDc2ZTg3ZmYtYTMyYi00ODkxLTgxMzgtNGIyODAwOGVmOWJlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9">Dashboard</a></p></div></li>
+<li class="card c4"><img src="assets/work/netflix.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Netflix catalogue</h3><p>8,807 titles by type, rating and country</p><p class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiYTliODgwZmItODcyMS00YjQ2LWFkOGItMTU2YWY2M2FjNWJkIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9&amp;embedImagePlaceholder=true&amp;pageName=966aaac38ad6d6cd3d99">Dashboard</a><a href="netflix-report.html">Report</a></p></div></li>
+<li class="card c5"><img src="assets/work/spotify.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Spotify top songs</h3><p>Popularity by artist and month</p><p class="links"><a href="https://app.powerbi.com/view?r=eyJrIjoiOGZhM2MwZTYtMzBmZi00MmU2LWI0YzMtMGYzMWZmYTVkMWNlIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9">Dashboard</a><a href="spotify-report.html">Report</a></p></div></li>
+<li class="card c1"><img class="icon" src="assets/work/deen.webp" width="240" height="240" alt="" loading="lazy"><div><h3>Deen Companion</h3><p>Quran and daily azkar app for Android, with over 100 downloads</p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.deencompanion.app">Google Play</a></p></div></li>
+<li class="card c2"><img src="assets/work/linkrite.webp" width="800" height="450" alt="" loading="lazy"><div><h3>LinkRite</h3><p>Website for a research support service</p><p class="links"><a href="https://linkrite.netlify.app/">Website</a></p></div></li>
+<li class="card c3"><img src="assets/work/academy.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Universal Skills Academy</h3><p>Website for a Nigerian skills academy</p><p class="links"><a href="https://universalskillacademy.com/">Website</a></p></div></li>
+<li class="card c4"><img src="assets/work/carpark.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Smart car park</h3><p>RFID parking system, my final year project</p><p class="links"><a href="Publications/My%20Final%20Year%20Project.pdf">PDF</a></p></div></li>
+</ul>
+</div></section>
 
+<section class="band" id="writing"><div class="wrap">
+<h2>Writing</h2>
+<ul class="cards two">
+<li class="card c1"><img src="assets/work/post-dax.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Time intelligence in DAX</h3><p>Practical patterns for comparing periods in Power BI</p><p class="links"><a href="powerbi-dispatch-dax.html">Read article</a></p></div></li>
+<li class="card c2"><img src="assets/work/post-analyst.webp" width="800" height="450" alt="" loading="lazy"><div><h3>Becoming a successful data analyst</h3><p>A roadmap for people starting out</p><p class="links"><a href="the-data-dispatch.html">Read article</a></p></div></li>
+</ul>
+</div></section>
 
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+<section class="band tint" id="contact"><div class="wrap contact">
+<div>
+  <h2>Contact</h2>
+  <p>Hiring for an analyst role? Email is the quickest way to reach me.</p>
+  <p><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">Download my CV (PDF)</a></p>
+  <dl><dt>Email</dt><dd><a href="mailto:musamubarak350@gmail.com">musamubarak350@gmail.com</a></dd>
+  <dt>Phone</dt><dd><a href="tel:+2347035062053">+234 703 506 2053</a></dd>
+  <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/the-musamubarak/">linkedin.com/in/the-musamubarak</a></dd></dl>
+</div>
+<form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact">
+  <p class="trap" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <label>Your name <input name="fullname" autocomplete="name" required></label>
+  <label>Your email <input type="email" name="email" autocomplete="email" required></label>
+  <label>Message <textarea name="message" rows="5" required></textarea></label>
+  <button class="button" type="submit">Send message</button>
+</form>
+</div></section>
+<div class="rail left"><a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a><a href="https://x.com/Musamubarak_">X</a></div>
+<div class="rail right"><a href="mailto:musamubarak350@gmail.com">musamubarak350@gmail.com</a></div>
+<script src="assets/js/site.js"></script>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
 </body>
-
 </html>

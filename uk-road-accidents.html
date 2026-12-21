@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>UK road accident dashboard | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="A Power BI dashboard covering 418,000 road casualties by accident severity, weather, light and road type.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UK road accident dashboard | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="A Power BI dashboard covering 418,000 road casualties by accident severity, weather, light and road type.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="c4">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head">
+<h1>Which road accidents do the most harm?</h1><p class="lead">A Power BI dashboard for exploring 418,000 road casualties by severity, weather, light and road type.</p><div class="actions"><a class="button" href="https://app.powerbi.com/view?r=eyJrIjoiMDU3MDAxOGItYjg1MS00NDQ5LTkyNGYtMGRkM2U0MThhOWFhIiwidCI6ImJiODFhNDdjLTJiMzMtNGVkOC05NGZlLTgwM2YwYmJiZjE0OSJ9">Open the dashboard</a></div></header>
+<figure><img class="wide-shot" src="assets/work/uk-dashboard.webp" width="1021" height="435" alt="UK road accident dashboard with casualty totals, a daily trend and a breakdown by severity"><figcaption>Casualties by date and accident severity.</figcaption></figure>
+<div style="margin-top:3rem"><section class="part"><h2>The question</h2><div><p>Road safety budgets are limited. Which accidents cause the most serious harm, and under what conditions do they happen?</p></div></section>
+<section class="part"><h2>The data</h2><div><p>The public UK Road Accident dataset from Kaggle, labelled 2021 to 2022. I modelled it in Power BI and wrote DAX measures for each severity level.</p><p>The dataset grades the <strong>accident</strong>, not each person. So &ldquo;fatal&rdquo; below counts everyone hurt in a fatal accident, and is not a count of deaths. I have not checked the totals against official statistics.</p></div></section>
+<section class="part"><h2>What I found</h2><div><h3>About one casualty in six comes from a fatal or serious accident</h3><p>Together they make up 15.9% of casualties.</p><dl class="bars"><div><dt>Slight</dt><dd style="--v:1.000">351K (84.1%)</dd></div><div class="alert"><dt>Serious</dt><dd style="--v:0.169">59K (14.2%)</dd></div><div class="alert"><dt>Fatal</dt><dd style="--v:0.020">7,135 (1.7%)</dd></div></dl><h3>Most casualties happen in fine weather</h3><p>Fine conditions without high winds account for by far the largest share. That does not make good weather dangerous: there is simply more of it, and more traffic. Comparing risk would need traffic volumes for each type of weather.</p><h3>The day of the week matters</h3><p>The busiest day has 68K casualties and the quietest has 49K, a gap of nearly 40%.</p></div></section>
+<section class="part"><h2>What I would recommend</h2><div><p>Rank locations by fatal and serious accidents, not by total accidents, because slight injuries hide the worst places. Then use the road type and light filters to choose the right fix for each one.</p></div></section>
+</div>
+<p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="nitda-file-tracking.html">Next: where project files get stuck</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,160 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <base href="/">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Case Study: A Security Doors Business Moves From Paper to an Offline Inventory System | Musa Mubarak</title>
-  <meta name="description" content="How Alhaji Usman's security doors and wallpaper shop in Panteka, Kaduna replaced paper records with an offline inventory and sales system. Built by Musa Mubarak Abdulaziz, Zorbit Technology.">
-  <link rel="icon" href="./assets/images/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicon-16.png">
-  <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png">
-  <meta name="theme-color" content="#010717">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>SUMC inventory and sales system | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="How a security doors shop in Kaduna moved from paper records to an offline system for stock, sales and customer debts.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Case Study: Paper to an Offline Inventory System | Musa Mubarak">
+  <meta property="og:title" content="SUMC inventory and sales system | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="How a security doors shop in Kaduna moved from paper records to an offline system for stock, sales and customer debts.">
   <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: hsl(0, 0%, 7%);
-      --card: hsl(240, 2%, 12%);
-      --card-2: hsl(240, 1%, 17%);
-      --line: hsl(0, 0%, 22%);
-      --gold: hsl(45, 100%, 72%);
-      --gold-dim: hsl(45, 54%, 58%);
-      --text: hsl(0, 0%, 98%);
-      --muted: hsl(0, 0%, 84%);
-      --muted-70: hsla(0, 0%, 84%, 0.7);
-      --red: hsl(0, 43%, 51%);
-      --red-soft: #e08c8c;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'Poppins', Arial, sans-serif; line-height: 1.7; }
-    a { color: inherit; }
-    img { max-width: 100%; display: block; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-    .topbar { border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 10; }
-    .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-    .back { text-decoration: none; color: var(--gold); font-size: 14px; font-weight: 500; }
-    .back:hover { text-decoration: underline; }
-    .brand { font-size: 14px; color: var(--muted-70); }
-
-    .hero { padding: 64px 0 36px; }
-    .eyebrow { display: inline-block; color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
-    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.2; font-weight: 600; margin-bottom: 18px; }
-    .lead { color: var(--muted); font-size: 17px; font-weight: 300; max-width: 760px; }
-
-    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 34px; }
-    .fact { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-    .fact span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-dim); margin-bottom: 4px; }
-    .fact strong { font-size: 14px; font-weight: 500; }
-
-    .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .toc a { text-decoration: none; font-size: 13px; padding: 6px 14px; border-radius: 20px; background: var(--card-2); color: var(--muted); transition: color .2s, background .2s; }
-    .toc a:hover { color: #111; background: var(--gold); }
-
-    section { padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
-    h2 { font-size: 26px; font-weight: 600; margin-bottom: 8px; }
-    h2 + .sub { color: var(--muted-70); font-weight: 300; margin-bottom: 26px; }
-    p { color: var(--muted); font-weight: 300; margin-bottom: 14px; }
-
-    .context { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
-    .aside { background: var(--card); border: 1px solid hsla(45, 100%, 72%, 0.35); border-radius: 16px; padding: 22px; }
-    .aside h3 { color: var(--gold); font-size: 14px; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .8px; }
-    .aside ul { list-style: none; }
-    .aside li { font-size: 14px; color: var(--muted); font-weight: 300; margin-bottom: 8px; padding-left: 18px; position: relative; }
-    .aside li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-
-    .pains { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 8px; }
-    .pain { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 14px; padding: 20px; }
-    .pain h3 { font-size: 15px; font-weight: 600; color: var(--red-soft); margin-bottom: 6px; }
-    .pain p { font-size: 14px; margin: 0; }
-
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; background: var(--card); }
-    th, td { text-align: left; padding: 14px 18px; vertical-align: top; font-size: 14px; border-bottom: 1px solid var(--line); }
-    thead th { background: var(--card-2); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; }
-    thead th.bad { color: var(--red-soft); }
-    thead th.good { color: var(--gold); }
-    tbody th { font-weight: 500; color: var(--text); width: 22%; }
-    td.bad { color: var(--muted); font-weight: 300; width: 36%; }
-    td.good { color: var(--text); font-weight: 400; background: hsla(45, 100%, 72%, 0.05); }
-    tr:last-child th, tr:last-child td { border-bottom: none; }
-
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-    .feature { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .feature h3 { font-size: 15px; font-weight: 600; color: var(--gold); margin-bottom: 6px; }
-    .feature p { font-size: 14px; margin: 0; }
-
-    .shots { display: grid; gap: 40px; }
-    .shot figure { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-    .shot img { width: 100%; height: auto; }
-    .shot-placeholder { display: grid; place-items: center; min-height: 280px; padding: 24px; text-align: center; color: var(--muted-70); font-size: 14px; background: repeating-linear-gradient(45deg, var(--card), var(--card) 14px, var(--card-2) 14px, var(--card-2) 28px); }
-    .shot-placeholder code { color: var(--gold); font-size: 13px; }
-    .shot-body { padding: 18px 22px 22px; }
-    .shot-num { color: var(--gold-dim); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
-    .shot h3 { font-size: 18px; font-weight: 600; margin: 2px 0 6px; }
-    .shot p { margin: 0; font-size: 14.5px; }
-
-    .steps { counter-reset: step; display: grid; gap: 14px; }
-    .step { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-    .step::before { counter-increment: step; content: counter(step); flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #111; font-weight: 600; font-size: 14px; }
-    .step h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
-    .step p { margin: 0; font-size: 14px; }
-
-    .peace { background: linear-gradient(135deg, hsla(45, 100%, 72%, 0.10), hsla(45, 100%, 72%, 0.02)); border: 1px solid hsla(45, 100%, 72%, 0.35); border-radius: 20px; padding: 32px; }
-    .peace h2 { color: var(--gold); }
-    .peace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 22px; }
-    .peace-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-    .peace-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-    .peace-card p { margin: 0; font-size: 14px; }
-    .pullquote { margin-top: 24px; font-size: 18px; font-weight: 300; color: var(--text); border-left: 3px solid var(--gold); padding-left: 18px; }
-
-    .decisions { display: grid; gap: 14px; }
-    .decision { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-    .decision b { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: hsla(45, 100%, 72%, 0.12); color: var(--gold); font-weight: 600; }
-    .decision h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
-    .decision p { margin: 0; font-size: 14px; }
-    .stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .stack span { padding: 7px 16px; border-radius: 20px; background: var(--card-2); font-size: 13px; }
-
-    .cta { text-align: center; padding: 56px 0 70px; }
-    .cta h2 { margin-bottom: 10px; }
-    .btn { display: inline-block; margin-top: 18px; padding: 13px 28px; border-radius: 12px; background: var(--gold); color: #111; font-weight: 600; font-size: 14px; text-decoration: none; }
-    .btn:hover { filter: brightness(1.08); }
-    .btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold-dim); margin-left: 10px; }
-    footer { border-top: 1px solid var(--line); padding: 22px 0; text-align: center; font-size: 13px; color: var(--muted-70); }
-
-    @media (max-width: 760px) {
-      .context { grid-template-columns: 1fr; }
-      .hero { padding-top: 40px; }
-      .peace { padding: 22px; }
-      .btn.ghost { margin: 12px 0 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
-<body>
-
-  <div class="topbar">
+<body class="c2">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main" class="study">
+<header class="case-head">
     <div class="wrap">
-      <a class="back" href="./index.html">&larr; Back to portfolio</a>
-      <span class="brand">Musa Mubarak Abdulaziz</span>
-    </div>
-  </div>
-
-  <header class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Case study &middot; Inventory &amp; sales software</span>
-      <h1>From paper ledgers to peace of mind: an offline inventory system for a Kaduna security doors business</h1>
+      <h1>From paper ledgers to live stock, debt and profit</h1>
       <p class="lead">
         Alhaji Usman runs a security doors and wallpaper shop in Panteka, Kaduna. Stock, sales and customer debts were kept on paper. Today he opens one desktop app and sees what is in the shop, what sold, what profit was made and who still owes him money, with no internet needed.
       </p>
@@ -181,7 +56,6 @@
     </div>
   </header>
 
-  <!-- ===================== CLIENT / CONTEXT ===================== -->
   <section id="context">
     <div class="wrap">
       <h2>The client</h2>
@@ -210,12 +84,9 @@
           </ul>
         </aside>
       </div>
-      <!-- TODO (Musa): confirm Alhaji Usman is happy to be named on a public page. Add 1-2 sentences about
-           how long the shop has operated and roughly how many products and staff it has, if he agrees. -->
-    </div>
+      </div>
   </section>
 
-  <!-- ===================== THE PROBLEM ===================== -->
   <section id="problem">
     <div class="wrap">
       <h2>The problem with paper</h2>
@@ -261,7 +132,6 @@
     </div>
   </section>
 
-  <!-- ===================== PAPER VS SYSTEM ===================== -->
   <section id="paper-vs-system">
     <div class="wrap">
       <h2>Paper versus the system</h2>
@@ -288,7 +158,6 @@
     </div>
   </section>
 
-  <!-- ===================== THE SOLUTION ===================== -->
   <section id="solution">
     <div class="wrap">
       <h2>The solution</h2>
@@ -338,7 +207,6 @@
     </div>
   </section>
 
-  <!-- ===================== SCREENS ===================== -->
   <section id="screens">
     <div class="wrap">
       <h2>The system in use</h2>
@@ -348,9 +216,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/01-login.png" alt="SUMC login screen" loading="lazy">
+            <img src="assets/case-studies/sumc/01-login.png" alt="SUMC login screen" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 1 of 9</span>
               <h3>Secure sign-in</h3>
               <p>Every person signs in with their own account. Accounts are created by the owner from Manage Users, so only people he approves can open the system, and every action is tied to a name.</p>
             </div>
@@ -359,9 +226,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/02-dashboard.png" alt="SUMC dashboard with sales, receivables, stock alerts and profit" loading="lazy">
+            <img src="assets/case-studies/sumc/02-dashboard.png" alt="SUMC dashboard with sales, receivables, stock alerts and profit" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 2 of 9</span>
               <h3>Dashboard: the whole shop in one glance</h3>
               <p>Today's sales, outstanding receivables, low-stock items, the value of the stock on the shelf and estimated profit or loss for the day, with recent sales, best sellers this week and sales by staff member underneath. This is the screen the owner opens first.</p>
             </div>
@@ -370,9 +236,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/03-new-sale.png" alt="SUMC new sale screen with product search and cart" loading="lazy">
+            <img src="assets/case-studies/sumc/03-new-sale.png" alt="SUMC new sale screen with product search and cart" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 3 of 9</span>
               <h3>Recording a sale</h3>
               <p>Search the catalogue, build the cart, choose the customer and payment method and enter the amount paid. The total and the balance due are worked out automatically, and stock drops the moment the sale is completed.</p>
             </div>
@@ -381,9 +246,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/04-products.png" alt="SUMC products catalogue with photos, prices and stock levels" loading="lazy">
+            <img src="assets/case-studies/sumc/04-products.png" alt="SUMC products catalogue with photos, prices and stock levels" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 4 of 9</span>
               <h3>Product catalogue with photos</h3>
               <p>Each door has its photo, selling price, cost price (visible to the admin only), category and quantity in stock. Search by name, brand or SKU, or filter to show only items running low.</p>
             </div>
@@ -392,9 +256,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/05-categories.png" alt="SUMC category management screen" loading="lazy">
+            <img src="assets/case-studies/sumc/05-categories.png" alt="SUMC category management screen" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 5 of 9</span>
               <h3>Categories that match the trade</h3>
               <p>Fire, glass, interior, kitchen, security, sliding and steel doors, each collecting the details that matter for that type, such as size, height or style. New categories can be added for other product lines, so wallpaper can be tracked beside the doors.</p>
             </div>
@@ -403,9 +266,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/06-purchases.png" alt="SUMC purchases screen with supplier purchase history" loading="lazy">
+            <img src="assets/case-studies/sumc/06-purchases.png" alt="SUMC purchases screen with supplier purchase history" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 6 of 9</span>
               <h3>Purchases from suppliers</h3>
               <p>When stock arrives, the purchase is recorded against the supplier and the quantities are added to inventory in the same step. A full purchase history and a supplier list are kept.</p>
             </div>
@@ -414,9 +276,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/07-customers.png" alt="SUMC customers screen listing debtors and unpaid balances" loading="lazy">
+            <img src="assets/case-studies/sumc/07-customers.png" alt="SUMC customers screen listing debtors and unpaid balances" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 7 of 9</span>
               <h3>Customers and debtors</h3>
               <p>The handwritten debt book became a live list: who owes what, how much has been paid, who made the sale and when, with one click to mark a balance fully paid once the customer settles it.</p>
             </div>
@@ -425,9 +286,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/08-reports.png" alt="SUMC reports with revenue by category, best sellers, profit by product and receivables aging" loading="lazy">
+            <img src="assets/case-studies/sumc/08-reports.png" alt="SUMC reports with revenue by category, best sellers, profit by product and receivables aging" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 8 of 9</span>
               <h3>Reports that answer real questions</h3>
               <p>Revenue by category, best sellers, profit by product and receivables aging for any date range, plus returns and the reasons for them. Sales, returns and aging can be exported to CSV for Excel.</p>
             </div>
@@ -436,9 +296,8 @@
 
         <article class="shot">
           <figure>
-            <img data-shot src="./assets/case-studies/sumc/09-users.png" alt="SUMC manage users screen" loading="lazy">
+            <img src="assets/case-studies/sumc/09-users.png" alt="SUMC manage users screen" loading="lazy">
             <div class="shot-body">
-              <span class="shot-num">Screen 9 of 9</span>
               <h3>Owner and staff access</h3>
               <p>The admin adds staff accounts, promotes or deactivates users and controls who can administer the store.</p>
             </div>
@@ -449,7 +308,6 @@
     </div>
   </section>
 
-  <!-- ===================== A DAY WITH THE SYSTEM ===================== -->
   <section id="day">
     <div class="wrap">
       <h2>A day with the system</h2>
@@ -496,12 +354,11 @@
     </div>
   </section>
 
-  <!-- ===================== PEACE OF MIND ===================== -->
   <section id="peace">
     <div class="wrap">
       <div class="peace">
         <h2>What it gives the owner: peace of mind</h2>
-        <p class="sub" style="margin-bottom:0">Features matter, but the real change is how it feels to own the business.</p>
+        <p class="sub">Features matter, but the real change is how it feels to own the business.</p>
 
         <div class="peace-grid">
           <div class="peace-card">
@@ -530,14 +387,11 @@
           </div>
         </div>
 
-        <!-- TODO (Musa): if Alhaji Usman agrees, replace this line with a real quote from him
-             about how the system changed his day, and credit it to him. -->
         <p class="pullquote">The goal was simple: the owner can leave the counter and still know exactly how the business is doing.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================== DESIGN DECISIONS ===================== -->
   <section id="decisions">
     <div class="wrap">
       <h2>Design decisions that mattered</h2>
@@ -545,42 +399,36 @@
 
       <div class="decisions">
         <div class="decision">
-          <b>1</b>
           <div>
             <h3>Offline first</h3>
             <p>Unreliable internet is part of everyday life, so the app never depends on it. Everything is stored in a local database on the shop's computer.</p>
           </div>
         </div>
         <div class="decision">
-          <b>2</b>
           <div>
             <h3>Roles for owner and staff</h3>
             <p>The first account created becomes the admin. The admin adds staff accounts and controls who can administer the store. Sensitive information such as cost prices is hidden from staff, and checks are enforced in the application's back end, not just hidden on screen.</p>
           </div>
         </div>
         <div class="decision">
-          <b>3</b>
           <div>
             <h3>Secure sign-in</h3>
             <p>Passwords are stored only as hashes and never as readable text. The owner can deactivate an account instantly.</p>
           </div>
         </div>
         <div class="decision">
-          <b>4</b>
           <div>
             <h3>Stock that updates itself</h3>
             <p>Sales reduce stock and purchases increase it automatically, so the numbers on screen match the shelf without anyone counting.</p>
           </div>
         </div>
         <div class="decision">
-          <b>5</b>
           <div>
             <h3>Flexible categories</h3>
             <p>Doors, wallpaper and any future product line need different details. Categories define what is collected for each, so data stays consistent without forcing every product into one form.</p>
           </div>
         </div>
         <div class="decision">
-          <b>6</b>
           <div>
             <h3>Simple enough to learn in a day</h3>
             <p>A clear sidebar, large buttons and plain language follow the shop's routine, so staff do not need training in software.</p>
@@ -594,35 +442,11 @@
     </div>
   </section>
 
-  <!-- ===================== CTA ===================== -->
-  <section class="cta">
-    <div class="wrap">
-      <h2>Still running your business on paper or spreadsheets?</h2>
-      <p>I build inventory, sales and reporting tools that fit how your business really works.</p>
-      <a class="btn" href="mailto:musamubarak350@gmail.com?subject=Inventory%20system%20enquiry">Start a conversation</a>
-      <a class="btn ghost" href="./index.html">See more projects</a>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap">&copy; Musa Mubarak Abdulaziz &middot; CEO, <a href="https://zorbittechnology.com.ng" target="_blank" rel="noopener" style="color: var(--gold)">Zorbit Technology</a></div>
-  </footer>
-
-  <script>
-    // If a screenshot file is missing, show a labelled placeholder instead of a broken image.
-    document.querySelectorAll('img[data-shot]').forEach(function (img) {
-      function showPlaceholder() {
-        var box = document.createElement('div');
-        box.className = 'shot-placeholder';
-        var file = img.getAttribute('src').split('/').pop();
-        box.innerHTML = '<div>Screenshot coming soon<br><code>' + file + '</code></div>';
-        img.replaceWith(box);
-      }
-      img.addEventListener('error', showPlaceholder);
-      if (img.complete && img.naturalWidth === 0) showPlaceholder();
-    });
-  </script>
-
+  <div class="wrap"><p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="ev-range-study.html">Next: what decides how far an electric car can go</a></p></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
 </body>
-
 </html>
