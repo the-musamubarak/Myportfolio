@@ -2,7 +2,7 @@
 
 Independent research by Musa Mubarak Abdulaziz, December 2026. Not peer reviewed.
 
-- `EV-Emissions-Nigeria-Research-Paper.docx`: the paper
+- [The paper (PDF)](../../Publications/EV%20Emissions%20in%20Nigeria.pdf)
 - `model.py`: every input, the calculation, the simulation and the country results
 - `charts.py`: the six figures
 - `data/`: grid intensity (Ember, via Our World in Data, CC BY 4.0) and grid losses (World Bank, CC BY 4.0)
