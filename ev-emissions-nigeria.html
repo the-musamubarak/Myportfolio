@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>Electric car emissions in Nigeria | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="A life-cycle comparison of electric and petrol cars in Nigeria and 52 other African countries.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Electric car emissions in Nigeria | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="A life-cycle comparison of electric and petrol cars in Nigeria and 52 other African countries.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="c3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head">
+<h1>Would electric cars cut emissions in Nigeria?</h1><p class="lead">Yes, by about 38% on today&rsquo;s grid. But an electric car charged from a petrol generator pollutes more than a petrol car.</p><div class="actions"><a class="button" href="Publications/EV%20Emissions%20in%20Nigeria.pdf">Read the full paper (PDF)</a><a class="button quiet" href="https://github.com/the-musamubarak/Myportfolio/tree/main/projects/ev-emissions-nigeria">See the code</a></div></header>
+<figure><img class="wide-shot" src="assets/work/ev-emissions.webp" width="1200" height="522" alt="Bar chart of electric car emissions per kilometre in Nigeria: solar 72 grams, 2025 grid 171, gas power only 217, petrol generator 403. A petrol car emits 277."><figcaption>Grams of CO&#8322; equivalent per km, including making the car and its battery.</figcaption></figure>
+<div style="margin-top:3rem"><section class="part"><h2>The question</h2><div><p>Most of Nigeria&rsquo;s electricity comes from gas, some is lost on the way to the socket, and many homes rely on generators. Does an electric car still emit less than a petrol car here?</p></div></section>
+<section class="part"><h2>The data</h2><div><p>Grid emissions from Ember, through Our World in Data, and grid losses from the World Bank. Car and battery figures come from a 2021 study by the International Council on Clean Transportation.</p></div></section>
+<section class="part"><h2>The method</h2><div><p>I added up emissions from making the car and battery, maintenance, and fuel or electricity, then divided by the distance driven over the car&rsquo;s life. The model is written in Python. To test it, I varied eight inputs together in 100,000 simulations.</p></div></section>
+<section class="part"><h2>What I found</h2><div><h3>Charging decides the result</h3><p>The saving is 38% on the 2025 grid, 21% with gas power only and 74% with solar. A petrol generator makes it 46% worse.</p><h3>The battery pays back early</h3><p>The extra emissions from making the electric car are recovered after about 24,000 km on the grid.</p><h3>It holds across most of Africa</h3><p>The electric car emits less in 52 of 53 countries. Nigeria ranks 24th.</p><dl class="bars"><div><dt>Ethiopia</dt><dd style="--v:0.236">68 g</dd></div><div><dt>Kenya</dt><dd style="--v:0.309">89 g</dd></div><div><dt>Ghana</dt><dd style="--v:0.590">170 g</dd></div><div><dt>Nigeria</dt><dd style="--v:0.594">171 g</dd></div><div><dt>South Africa</dt><dd style="--v:0.767">221 g</dd></div><div><dt>Botswana</dt><dd style="--v:1.000">288 g</dd></div></dl><p class="cap">Electric car emissions per km on each country&rsquo;s grid. A petrol car emits 277 g.</p></div></section>
+<section class="part"><h2>What it means</h2><div><p>Policy should link electric cars to reliable grid or solar charging. Once generators supply more than about 46% of the charging, the advantage is gone.</p></div></section>
+<section class="part"><h2>How far to trust it</h2><div><p>In 90% of the simulations, the saving on the grid was between 23% and 52%. The car figures come from China and India because I found no measured Nigerian data. The generator&rsquo;s 20% efficiency is my assumption.</p><p>This is independent research and has not been peer reviewed.</p></div></section>
+</div>
+<p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="nitda-file-tracking.html">Next: where project files get stuck</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+</body>
+</html>
