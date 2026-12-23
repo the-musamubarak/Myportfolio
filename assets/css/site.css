@@ -260,10 +260,11 @@ select { display: block; margin-top: .3rem; min-width: 13rem; padding: .7rem .8r
 /* Iconium case study */
 .browser { margin: 0 0 1.5rem; } .browser figcaption, .shot-fig figcaption { margin-top: .6rem; font-size: .97rem; }
 .browser .bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; background: var(--navy-3); border-radius: 8px 8px 0 0; font: 400 .85rem var(--mono); }
-.browser .bar i { width: .7rem; height: .7rem; border-radius: 50%; background: #60739b; } .browser .bar span { margin-left: .8rem; overflow: hidden; text-overflow: ellipsis; }
+.browser .bar i { width: .7rem; height: .7rem; border-radius: 50%; background: #60739b; } .browser .bar a { margin-left: .8rem; overflow: hidden; text-overflow: ellipsis; }
 .browser .view { height: min(70vh, 640px); overflow-y: auto; border: 1px solid var(--navy-3); border-top: 0; border-radius: 0 0 8px 8px; background: #fff; }
 .browser .view img { display: block; width: 100%; height: auto; }
 .notice { max-width: none; margin-bottom: 2.5rem; padding: 1rem 1.3rem; background: var(--navy-2); border-left: 3px solid var(--accent); border-radius: 4px; } .notice strong { color: var(--light); }
 .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: 1.2rem; margin: 1.2rem 0 2.2rem; } .phones img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--navy-3); }
 .shot-fig { margin: 1.2rem 0 0; } .shot-fig img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--navy-3); }
 @media (max-width: 760px) { .browser .view { height: 420px; } }
+.project .live { display: inline-block; margin-top: 1rem; padding: .3rem 0; font: 400 .95rem var(--mono); color: var(--accent); }
