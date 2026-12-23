@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>The missing ₦2 million, a SQL detective case | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="A shop is ₦2 million short. Learn SQL by finding out who took it, with a live editor that runs in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The missing ₦2 million, a SQL detective case | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="A shop is ₦2 million short. Learn SQL by finding out who took it, with a live editor that runs in your browser.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/work/sql-case.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/sql-case.css">
+</head>
+<body class="c2">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main"><div class="wrap">
+<div class="opening">
+<div><h1>The missing ₦2 million</h1>
+<p class="lead">A solar shop’s bank account is short. Learn SQL by finding out who took the money.</p>
+<p>You will write real queries, and they run right here in your browser. No experience needed.</p>
+<div class="actions"><a class="button" href="#clue1">Open the case</a></div></div>
+<div class="till"><div class="receipt print"><h3>Lantern Street Solar</h3><dl><div><dt>November sales</dt><dd>₦13,026,500</dd></div><div><dt>Ordinary refunds</dt><dd>−₦199,500</dd></div><div><dt>Expected in bank</dt><dd>₦12,827,000</dd></div><div><dt>Found in bank</dt><dd>₦10,827,000</dd></div><div class="sum"><dt>Missing</dt><dd><span class="loss">₦2,000,000</span></dd></div></dl></div></div>
+</div>
+<div class="story">
+<p>It is the first week of December. The owner of Lantern Street Solar has checked the November figures three times, and the bank is still short by exactly ₦2,000,000.</p>
+<p>Six people work in the shop. Most of them already suspect Samuel, because Samuel is new. The owner has asked you to look at the records before anyone is blamed.</p>
+<p>The shop, the people and the records are invented for this lesson. The SQL is real.</p>
+</div>
+<div class="case">
+<div>
+<noscript><p class="notice">The live editor needs JavaScript. You can still read every clue and its evidence below.</p></noscript>
+<section class="clue" id="clue1" aria-labelledby="t1">
+<h2 id="t1"><small>Clue 1 of 5</small>Which month looks wrong?</h2>
+<p>The sales were all recorded properly. But money can also leave a till another way: as a refund.</p>
+<p>The <code>refunds</code> table has one row for every refund. Reading rows one by one is slow, so ask SQL to add them up. <code>SUM</code> adds a column, and <code>GROUP BY</code> gives one total for each group.</p>
+<pre tabindex="0"><code class="sql">SELECT product_id,
+       SUM(quantity) AS items_sold
+FROM sales
+GROUP BY product_id;</code></pre>
+<p>This one counts how many of each product the shop sold.</p>
+<h3>Your turn</h3>
+<p>Find the total refunded in each month. Dates look like 2026-11-05, so the first 7 characters give the month. Replace the yellow blank.</p>
+<div class="desk">
+<div class="peek"><span>Peek at a table:</span><button type="button">refunds</button><button type="button">sales</button></div>
+<div class="editor"><pre class="ink" aria-hidden="true"></pre><textarea aria-label="SQL query for clue 1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="8">SELECT substr(refunded_on, 1, 7) AS month,
+       ____ AS total_refunded
+FROM refunds
+GROUP BY month;</textarea></div>
+<div class="tools-row"><button class="button run" type="button">Run query</button><button class="text hint" type="button">Give me a hint</button><button class="text show" type="button">Show the answer</button><button class="text reset" type="button">Start over</button></div>
+<p class="say" role="status"></p>
+<div class="out"></div>
+</div>
+<div class="receipt" hidden><h3>Refunds by month</h3><dl><div><dt>September</dt><dd>₦193,500</dd></div><div><dt>October</dt><dd>₦205,500</dd></div><div><dt>November</dt><dd><span class="loss">₦2,199,500</span></dd></div></dl><p>November is about ₦2 million higher than the months before it. The missing money left as refunds.</p></div>
+</section>
+<section class="clue" id="clue2" aria-labelledby="t2">
+<h2 id="t2"><small>Clue 2 of 5</small>Whose login approved them?</h2>
+<p>Every refund needs a manager or supervisor to approve it. The <code>refunds</code> table stores that person as a number, and their name is in the <code>staff</code> table.</p>
+<p><code>JOIN</code> puts two tables side by side. <code>ON</code> says which columns must match.</p>
+<pre tabindex="0"><code class="sql">SELECT sales.sold_on, products.name
+FROM sales
+JOIN products ON products.id = sales.product_id;</code></pre>
+<p>Each sale now shows a product name instead of a number.</p>
+<h3>Your turn</h3>
+<p>Show how much each person approved in November.</p>
+<div class="desk">
+<div class="peek"><span>Peek at a table:</span><button type="button">refunds</button><button type="button">staff</button></div>
+<div class="editor"><pre class="ink" aria-hidden="true"></pre><textarea aria-label="SQL query for clue 2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="8">SELECT staff.name,
+       SUM(refunds.amount) AS total_approved
+FROM refunds
+JOIN staff ON staff.id = ____
+WHERE refunds.refunded_on &gt;= '2026-11-01'
+GROUP BY staff.name;</textarea></div>
+<div class="tools-row"><button class="button run" type="button">Run query</button><button class="text hint" type="button">Give me a hint</button><button class="text show" type="button">Show the answer</button><button class="text reset" type="button">Start over</button></div>
+<p class="say" role="status"></p>
+<div class="out"></div>
+</div>
+<div class="receipt" hidden><h3>Approved in November</h3><dl><div><dt>Grace</dt><dd><span class="loss">₦2,143,500</span></dd></div><div><dt>Daniel</dt><dd>₦56,000</dd></div></dl><p>It looks bad for Grace. But a login is not a person, so don’t accuse anyone yet.</p></div>
+</section>
+<section class="clue" id="clue3" aria-labelledby="t3">
+<h2 id="t3"><small>Clue 3 of 5</small>Did the goods come back?</h2>
+<p>When a customer is refunded, the product goes back on the shelf. At the end of November the owner counted the shelves and wrote the numbers in <code>stock_counts</code>.</p>
+<p><code>WHERE</code> keeps only the rows you want. It can compare a column with a value, or with another column.</p>
+<pre tabindex="0"><code class="sql">SELECT name, price
+FROM products
+WHERE price &gt; 50000;</code></pre>
+<p>This one keeps the products that cost more than ₦50,000.</p>
+<h3>Your turn</h3>
+<p>List the products where the shop counted fewer than it expected.</p>
+<div class="desk">
+<div class="peek"><span>Peek at a table:</span><button type="button">stock_counts</button><button type="button">products</button></div>
+<div class="editor"><pre class="ink" aria-hidden="true"></pre><textarea aria-label="SQL query for clue 3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="8">SELECT products.name,
+       stock_counts.expected,
+       stock_counts.counted
+FROM stock_counts
+JOIN products ON products.id = stock_counts.product_id
+WHERE ____;</textarea></div>
+<div class="tools-row"><button class="button run" type="button">Run query</button><button class="text hint" type="button">Give me a hint</button><button class="text show" type="button">Show the answer</button><button class="text reset" type="button">Start over</button></div>
+<p class="say" role="status"></p>
+<div class="out"></div>
+</div>
+<div class="receipt" hidden><h3>Missing from the shelves</h3><dl><div><dt>4 inverters</dt><dd>₦1,280,000</dd></div><div><dt>6 batteries</dt><dd>₦720,000</dd></div><div class="sum"><dt>Total</dt><dd><span class="loss">₦2,000,000</span></dd></div></dl><p>Exactly the missing amount. The refunds were recorded, but these products never came back.</p></div>
+</section>
+<section class="clue" id="clue4" aria-labelledby="t4">
+<h2 id="t4"><small>Clue 4 of 5</small>Was Grace even there?</h2>
+<p>Staff clock in and out, and the <code>shifts</code> table keeps the times. If Grace approved those refunds, Grace must have been at work.</p>
+<p>One matching column is not enough here. You need the same person <em>and</em> the same day, so the <code>JOIN</code> has two conditions.</p>
+<pre tabindex="0"><code class="sql">SELECT sales.id, sales.sold_at, shifts.clock_in
+FROM sales
+JOIN shifts ON shifts.staff_id = sales.staff_id
+  AND shifts.work_date = sales.sold_on;</code></pre>
+<p>Each sale now shows when the seller started work that day.</p>
+<h3>Your turn</h3>
+<p>Find the refunds made after the person who approved them had gone home.</p>
+<div class="desk">
+<div class="peek"><span>Peek at a table:</span><button type="button">refunds</button><button type="button">shifts</button></div>
+<div class="editor"><pre class="ink" aria-hidden="true"></pre><textarea aria-label="SQL query for clue 4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="8">SELECT refunds.id, refunds.refunded_on,
+       refunds.refunded_at, shifts.clock_out
+FROM refunds
+JOIN shifts ON shifts.staff_id = refunds.approved_by
+  AND shifts.work_date = refunds.refunded_on
+WHERE ____;</textarea></div>
+<div class="tools-row"><button class="button run" type="button">Run query</button><button class="text hint" type="button">Give me a hint</button><button class="text show" type="button">Show the answer</button><button class="text reset" type="button">Start over</button></div>
+<p class="say" role="status"></p>
+<div class="out"></div>
+</div>
+<div class="receipt" hidden><h3>Approved after going home</h3><dl><div><dt>Refunds</dt><dd>10</dd></div><div><dt>Earliest</dt><dd>6:57 pm</dd></div><div><dt>Total</dt><dd><span class="loss">₦2,000,000</span></dd></div></dl><p>Grace had left every time. Someone else was using Grace’s login in the evening.</p></div>
+</section>
+<section class="clue" id="clue5" aria-labelledby="t5">
+<h2 id="t5"><small>Clue 5 of 5</small>Who was still in the shop?</h2>
+<p>I saved those ten refunds for you in a table called <code>late_refunds</code>. Now check who was at work at the exact time of each one.</p>
+<p><code>BETWEEN</code> tests whether a value falls inside a range. <code>COUNT(*)</code> counts rows, and <code>ORDER BY … DESC</code> puts the biggest first.</p>
+<pre tabindex="0"><code class="sql">SELECT product_id, COUNT(*) AS times_sold
+FROM sales
+WHERE sold_at BETWEEN '12:00' AND '14:00'
+GROUP BY product_id
+ORDER BY times_sold DESC;</code></pre>
+<p>This one finds what sells best over lunch.</p>
+<h3>Your turn</h3>
+<p>Count how many of the ten late refunds each person was there for.</p>
+<div class="desk">
+<div class="peek"><span>Peek at a table:</span><button type="button">late_refunds</button><button type="button">shifts</button><button type="button">staff</button></div>
+<div class="editor"><pre class="ink" aria-hidden="true"></pre><textarea aria-label="SQL query for clue 5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="8">SELECT staff.name,
+       ____ AS times_there
+FROM late_refunds
+JOIN shifts ON shifts.work_date = late_refunds.refunded_on
+  AND late_refunds.refunded_at
+      BETWEEN shifts.clock_in AND shifts.clock_out
+JOIN staff ON staff.id = shifts.staff_id
+GROUP BY staff.name
+ORDER BY times_there DESC;</textarea></div>
+<div class="tools-row"><button class="button run" type="button">Run query</button><button class="text hint" type="button">Give me a hint</button><button class="text show" type="button">Show the answer</button><button class="text reset" type="button">Start over</button></div>
+<p class="say" role="status"></p>
+<div class="out"></div>
+</div>
+<div class="receipt" hidden><h3>At work during the ten refunds</h3><dl><div><dt>Victor</dt><dd><span class="loss">10 of 10</span></dd></div><div><dt>Samuel</dt><dd>6 of 10</dd></div><div><dt>Joy</dt><dd>5 of 10</dd></div><div><dt>Ruth</dt><dd>4 of 10</dd></div></dl><p>Only one person was there every time.</p></div>
+</section>
+<p id="locked" hidden>Solve this clue to open the next one. <button class="text" id="skip" type="button">Open every clue</button></p>
+<section id="accuse" aria-labelledby="ta"><h2 id="ta">Who took the money?</h2>
+<p>Look at the evidence once more, then choose one person.</p>
+<div class="names"><button class="button quiet" type="button">Grace</button><button class="button quiet" type="button">Daniel</button><button class="button quiet" type="button">Ruth</button><button class="button quiet" type="button">Victor</button><button class="button quiet" type="button">Joy</button><button class="button quiet" type="button">Samuel</button></div>
+<p class="say" id="verdict" role="status"></p></section>
+</div>
+<aside id="file" aria-label="Case file" hidden><h2>Case file</h2><p id="count">0 of 5 clues solved</p><div class="track"><div id="meter"></div></div>
+<ul id="people"><li data-name="Grace"><b>Grace</b><span data-role="Manager">Manager</span></li><li data-name="Daniel"><b>Daniel</b><span data-role="Supervisor">Supervisor</span></li><li data-name="Ruth"><b>Ruth</b><span data-role="Cashier">Cashier</span></li><li data-name="Victor"><b>Victor</b><span data-role="Cashier">Cashier</span></li><li data-name="Joy"><b>Joy</b><span data-role="Sales">Sales</span></li><li data-name="Samuel"><b>Samuel</b><span data-role="Storekeeper, started in September">Storekeeper, started in September</span></li></ul></aside>
+</div>
+<section id="closed" aria-labelledby="tc"><h2 id="tc">Case closed</h2>
+<div class="ending">
+<div class="receipt"><h3>How it was done</h3><dl><div><dt>False refunds</dt><dd>10</dd></div><div><dt>Login used</dt><dd>Grace</dd></div><div><dt>Person there</dt><dd>Victor</dd></div><div class="sum"><dt>Taken</dt><dd><span class="loss">₦2,000,000</span></dd></div></dl><p>Late in the evening, Victor used Grace’s login to refund earlier sales and took the cash. The computer added those products back to the stock, but they were still with the customers. That is why the shelves came up short.</p></div>
+<div>
+<h3>What the data did not prove</h3>
+<p>Being there ten times out of ten is a strong lead. It is not proof. The owner used your ten dates to check the shop’s camera, and that is what settled it.</p>
+<p>This is how analysis works in a real job too. Data tells people where to look, and it can protect someone innocent. On the second clue alone, Grace would have been blamed.</p>
+<h3>What I would change in the shop</h3>
+<p>Block a login once its owner clocks out, and have a second person confirm any refund above ₦100,000. Then run the fourth query every week.</p>
+<h3>The SQL you just used</h3>
+<ul class="learned"><li><code>SUM</code> with <code>GROUP BY</code> to total things by month or person</li><li><code>JOIN</code> to connect tables, on one column or two</li><li><code>WHERE</code> and <code>BETWEEN</code> to keep the rows that matter</li><li><code>COUNT</code> with <code>ORDER BY</code> to rank people</li></ul>
+<div class="actions" style="margin-top:1.8rem"><button class="button" id="again" type="button">Play it again</button></div>
+</div></div></section>
+<div class="after"><p>I also use SQL on real data. My <a href="food-prices.html">food price analysis</a> starts with 26,157 market prices, and my <a href="case-study-sumc.html">stock and sales app</a> keeps cost prices hidden from staff and ties every sale to a named account.</p>
+<p class="next"><a href="index.html#writing">All writing</a></p></div>
+</div></main>
+<script src="assets/js/sql-case.js"></script>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+</body>
+</html>
