@@ -125,6 +125,32 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
   const calm = await browser.newPage({ reducedMotion: 'reduce' }); await calm.goto(base + 'index.html');
   ok(!(await calm.$('.records.is-messy')), 'hero animates with reduced motion');
 
+  // SQL case: solved from start to finish, then the ways it can go wrong.
+  const sql = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' }); const serr = []; sql.on('pageerror', e => serr.push(e.message));
+  await sql.goto(base + 'sql-detective.html');
+  const say = async (n, code, want) => {
+    if (code) await sql.fill(`#clue${n} textarea`, code);
+    await sql.click(`#clue${n} .run`);
+    try { await sql.waitForFunction(([i, w]) => new RegExp(w).test(document.querySelector(`#clue${i} .say`).textContent), [n, want], { timeout: 9000 }); }
+    catch (e) { fails.push(`sql case: clue ${n} wanted "${want}", got "${await sql.textContent(`#clue${n} .say`)}"`); }
+  };
+  ok(await sql.isHidden('#clue2') && await sql.isHidden('#accuse') && await sql.isHidden('#closed'), 'sql case: later parts open too early');
+  await say(1, '', 'blank to fill'); await say(1, 'SELECT nope FROM refunds', 'no column called nope'); await say(1, 'SELECT * FROM nope', 'no table called nope');
+  await say(1, 'DROP TABLE refunds', 'nothing to show'); await say(1, 'SELECT * FROM refunds', '^26 rows. Not the evidence');
+  await say(1, 'WITH RECURSIVE a(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM a) SELECT COUNT(*) FROM a', 'took too long');
+  await say(1, 'SELECT * FROM sales a, sales b', 'More than 1,000 rows');
+  await say(1, "select sum(amount) from refunds where refunded_on like '2026-11%'", 'the evidence'); // another way to write it
+  for (let n = 2; n <= 5; n++) { await sql.click(`#clue${n} .show`); await say(n, '', 'the evidence'); ok(await sql.isVisible(`#clue${n} .receipt`), `sql case: no receipt for clue ${n}`); }
+  ok(await sql.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sql case: scrolls sideways');
+  await sql.reload(); ok(await sql.isVisible('#accuse'), 'sql case: progress lost on refresh');
+  await sql.click('.names button:text-is("Grace")'); ok(/Not Grace/.test(await sql.textContent('#verdict')) && await sql.isHidden('#closed'), 'sql case: wrong person accepted');
+  await sql.click('.names button:text-is("Victor")'); ok(await sql.isVisible('#closed'), 'sql case: right person refused');
+  await sql.click('#again'); await sql.waitForLoadState(); await sql.waitForSelector('#skip'); ok(await sql.isHidden('#clue2'), 'sql case: does not start again');
+  await sql.click('#skip'); ok(await sql.isVisible('#clue5') && await sql.isVisible('#accuse'), 'sql case: cannot open every clue');
+  ok(!serr.length, `sql case: ${serr}`); await sql.close();
+  const cut = await browser.newPage(); await cut.route('**/*.wasm', r => r.abort()); await cut.goto(base + 'sql-detective.html'); await cut.click('#clue1 .show'); await cut.click('#clue1 .run');
+  await cut.waitForFunction(() => /could not load/.test(document.querySelector('#clue1 .say').textContent), null, { timeout: 9000 }).catch(() => fails.push('sql case: failed load not explained')); await cut.close();
+
   const toml = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
   for (const o of ['nitda-report', 'uk-accident-report', 'blog-data-analyst']) ok(toml.includes(`/${o}.html`), `no redirect for ${o}.html`);
   ok(!/to = "\/index\.html"\s+status = 200/.test(toml), 'unknown URLs still show the homepage');
