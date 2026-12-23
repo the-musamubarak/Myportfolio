@@ -1,0 +1,22 @@
+# Fetches WHO's newest figures for the health dashboard on the 3rd of each month.
+name: Update health data
+on:
+  schedule:
+    - cron: "17 5 3 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 projects/health-dashboard/update.py
+      - name: Save the new figures if they changed
+        run: |
+          git diff --quiet -- assets/data/health.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update health data from WHO" -- assets/data/health.json
+          git push

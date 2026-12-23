@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>Nigeria health dashboard | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="Malaria, vaccines, tuberculosis, COVID-19 and child health in Nigeria, using World Health Organization data.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nigeria health dashboard | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="Malaria, vaccines, tuberculosis, COVID-19 and child health in Nigeria, using World Health Organization data.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="c4">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head"><h1>What is making Nigeria sick?</h1><p class="lead">A dashboard of World Health Organization figures on malaria, vaccines, tuberculosis, COVID-19 and child health.</p></header>
+<p id="need-js">This dashboard needs JavaScript.</p>
+<div id="health" hidden>
+<p id="status" role="status">Loading the figures…</p>
+<div id="board" class="desk" hidden>
+<div class="side"><div class="tabs" role="tablist" aria-label="Dashboard pages"><button type="button" role="tab" id="tab-overview" aria-controls="page-overview">Overview</button><button type="button" role="tab" id="tab-malaria" aria-controls="page-malaria">Malaria</button><button type="button" role="tab" id="tab-vaccines" aria-controls="page-vaccines">Vaccines</button><button type="button" role="tab" id="tab-tb" aria-controls="page-tb">Tuberculosis</button><button type="button" role="tab" id="tab-covid" aria-controls="page-covid">COVID-19</button></div><div class="tools-box"><label id="since-box">Starting from <select id="since"><option selected>2000</option><option>2010</option><option>2015</option></select></label><button type="button" id="download">Download data</button></div></div>
+<div class="pages">
+<section class="page" id="page-overview" role="tabpanel" aria-labelledby="tab-overview" hidden><h2>Nigeria&rsquo;s health at a glance</h2><p>People live longer than in 2000, but patients still pay most health costs themselves.</p><div class="kpis" id="k-overview"></div><section class="insight"><h3>Better or worse since 2015?</h3><ul class="progress" id="progress"></ul></section><div class="charts"><section class="panel"><h3>How long people live</h3><p>The gap between the lines is time lived in poor health.</p><div id="c-life"></div></section><section class="panel"><h3>Child deaths</h3><p>For every 1,000 births.</p><div id="c-child"></div></section><section class="panel"><h3>What patients pay</h3><p>Share of all health spending paid directly by patients.</p><div id="c-pocket"></div></section><section class="panel"><h3>What the government spends</h3><p>Share of the government budget spent on health.</p><div id="c-budget"></div></section></div></section>
+<section class="page" id="page-malaria" role="tabpanel" aria-labelledby="tab-malaria" hidden><h2>Malaria</h2><p>Progress was fast until 2015, then it stopped.</p><div class="kpis" id="k-malaria"></div><ul class="said" id="i-malaria"></ul><div class="charts"><section class="panel"><h3>Malaria cases</h3><p>Estimated, for every 1,000 people at risk.</p><div id="c-mrate"></div></section><section class="panel"><h3>Malaria deaths</h3><p>Estimated, for every 100,000 people.</p><div id="c-mdeath"></div></section><section class="panel"><h3>Is it really malaria?</h3><p>Reported cases, by whether a test confirmed them. From 2014, because 2011 to 2013 are missing.</p><div id="c-mtest"></div></section><section class="panel"><h3>Mosquito nets</h3><p>Nets given out each year.</p><div id="c-nets"></div></section></div></section>
+<section class="page" id="page-vaccines" role="tabpanel" aria-labelledby="tab-vaccines" hidden><h2>Vaccines and measles</h2><p>More children are protected than in 2000, but not enough to stop outbreaks.</p><div class="kpis" id="k-vaccines"></div><ul class="said" id="i-vaccines"></ul><div class="charts"><section class="panel wide"><h3>Measles vaccine</h3><p>Share of children. The second dose began in 2019.</p><div id="c-mcv"></div></section><section class="panel"><h3>Measles cases</h3><p>Cases reported each year. Many are never reported.</p><div id="c-mcases"></div></section><section class="panel"><h3>Three routine vaccines</h3><p>Share of one-year-olds.</p><div id="c-routine"></div></section></div></section>
+<section class="page" id="page-tb" role="tabpanel" aria-labelledby="tab-tb" hidden><h2>Tuberculosis</h2><p>The biggest success on this dashboard: most people who fall ill are now found.</p><div class="kpis" id="k-tb"></div><ul class="said" id="i-tb"></ul><div class="charts"><section class="panel wide"><h3>The gap is closing</h3><p>People who fall ill each year, and how many are found.</p><div id="c-tbgap"></div></section><section class="panel"><h3>Found and treated</h3><p>Share of estimated cases.</p><div id="c-tbcov"></div></section><section class="panel"><h3>Still missed</h3><p>People who fell ill but were not found, estimated.</p><div id="c-tbmiss"></div></section></div></section>
+<section class="page" id="page-covid" role="tabpanel" aria-labelledby="tab-covid" hidden><h2>COVID-19</h2><p>The waves, and how the reporting faded.</p><div class="kpis" id="k-covid"></div><ul class="said" id="i-covid"></ul><div class="charts"><section class="panel wide"><h3>Cases each month</h3><p>Cases reported in Nigeria. A gap means no figure was sent.</p><div id="c-cases"></div></section><section class="panel"><h3>Deaths each month</h3><p>Deaths reported in Nigeria.</p><div id="c-deaths"></div></section><section class="panel"><h3>Who still reports?</h3><p>Countries and territories that sent WHO a case figure, zero included.</p><div id="c-countries"></div></section></div></section>
+</div>
+</div>
+<details class="figures"><summary>All the figures in one table</summary><div class="scroll" tabindex="0" role="region" aria-label="All the figures"><table><thead><tr><th scope="col">Measure</th><th scope="col">2000</th><th scope="col">2015</th><th scope="col">Latest</th></tr></thead><tbody id="all-figures"></tbody></table></div></details>
+</div>
+<section class="part"><h2>What I found</h2><div><p>The clearest success is tuberculosis. In 2018 about 23% of people who fell ill were found and treated. In 2025 it was 88%.</p><p>Malaria tells the opposite story. The estimated rate fell 29% between 2000 and 2015, then rose slightly by 2025.</p><p>Reported numbers can mislead. Tuberculosis cases more than quadrupled mainly because more sick people were found, while COVID cases dropped to almost nothing partly because few people were tested.</p><p class="cap">Based on WHO figures published on 15 December 2026.</p></div></section>
+
+<section class="part"><h2>How it works</h2><div><ul><li><strong>Health figures</strong> come from the <a href="https://data.humdata.org/dataset/who-data-for-nga">World Health Organization</a>. They are yearly.</li><li><strong>COVID figures</strong> come from the <a href="https://data.who.int/dashboards/covid19/data">WHO COVID-19 dashboard</a>, added up by month.</li><li><strong>Once a month</strong> a script fetches both, checks them and updates this page. If something looks wrong, it keeps the old figures.</li></ul><p><a href="https://github.com/the-musamubarak/Myportfolio/tree/main/projects/health-dashboard">See the data script</a> or <a href="https://github.com/the-musamubarak/Myportfolio/blob/main/assets/js/health.js">read the dashboard code</a>.</p></div></section>
+
+<section class="part"><h2>Limits</h2><div><p>Many figures are WHO estimates, not counts, and can be revised. The newest malaria estimates barely move because some years repeat the year before. WHO also assumes the same tuberculosis rate every year, so the number missed is uncertain.</p><p>Sources also disagree. WHO puts life expectancy at 62.9 years in 2023, while the <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=NG">World Bank</a> gives about 54.6 for 2024. They use different methods.</p><p>National figures hide big differences between states. This page describes trends and does not prove what caused them.</p></div></section>
+
+<p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="ev-emissions-nigeria.html">Next: would electric cars cut emissions in Nigeria</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/health.js"></script>
+</body>
+</html>

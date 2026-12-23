@@ -67,11 +67,28 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
     if (mode === 'live') for (const c of ['NGA', 'GHA', 'KEN', 'ZAF', 'EGY']) for (const y of ['2000', '2010', '2015', '2020']) {
       await eco.selectOption('#country', c); await eco.selectOption('#since', y);
       const out = await eco.evaluate(() => document.querySelector('#board').innerHTML);
-      ok(!/NaN|undefined|Infinity/.test(out), `economy: bad output for ${c} from ${y}`);
+      ok(!/NaN|undefined|Infinity/.test(out) && (out.match(/<svg[^>]*role="img"/g) || []).length === 6, `economy: bad output for ${c} from ${y}`);
     }
     ok(await eco.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `economy ${mode}: scrolls sideways`);
     ok(!errs.length, `economy ${mode}: ${errs}`); await eco.close();
   }
+
+  // Health dashboard: every page draws, at every starting year, and a missing file is admitted.
+  const health = await browser.newPage({ viewport: { width: 360, height: 800 } }); const herr = []; health.on('pageerror', e => herr.push(e.message));
+  await health.goto(base + 'health-dashboard.html'); await health.waitForSelector('#board:not([hidden])');
+  ok(await health.evaluate(() => document.querySelector('#status').className) === 'live', 'health: did not load');
+  for (const t of ['overview', 'malaria', 'vaccines', 'tb', 'covid']) {
+    await health.click('#tab-' + t);
+    for (const y of t === 'covid' ? ['2000'] : ['2000', '2010', '2015']) {
+      if (t !== 'covid') await health.selectOption('#since', y);
+      const v = await health.evaluate(t => { const p = document.querySelector('#page-' + t); return { empty: [...p.querySelectorAll('.panel > div')].filter(d => !d.querySelector('svg path, svg rect')).map(d => d.id), html: p.innerHTML, over: document.documentElement.scrollWidth - innerWidth, open: document.querySelectorAll('.page:not([hidden])').length }; }, t);
+      ok(!v.empty.length, `health ${t} ${y}: empty charts ${v.empty}`); ok(!/NaN|undefined|Infinity/.test(v.html), `health ${t} ${y}: bad output`);
+      ok(v.over <= 0, `health ${t}: scrolls sideways`); ok(v.open === 1, `health ${t}: ${v.open} pages open`);
+    }
+  }
+  ok(!herr.length, `health: ${herr}`); await health.close();
+  const lost = await browser.newPage(); await lost.route('**/health.json', r => r.abort()); await lost.goto(base + 'health-dashboard.html');
+  await lost.waitForSelector('#status.saved'); ok(/could not be loaded/.test(await lost.textContent('#status')), 'health: missing data not explained'); await lost.close();
 
   await page.goto(base + 'food-price-tracker.html'); await page.waitForSelector('#tracker:not([hidden])');
   const rice = await page.textContent('#now'); await page.selectOption('#food', 'Eggs');
