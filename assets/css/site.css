@@ -268,3 +268,13 @@ select { display: block; margin-top: .3rem; min-width: 13rem; padding: .7rem .8r
 .shot-fig { margin: 1.2rem 0 0; } .shot-fig img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--navy-3); }
 @media (max-width: 760px) { .browser .view { height: 420px; } }
 .project .live { display: inline-block; margin-top: 1rem; padding: .3rem 0; font: 400 .95rem var(--mono); color: var(--accent); }
+
+/* Research papers */
+.lead-in { margin: .4rem 0 2rem; }
+.papers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr)); gap: 1.6rem; }
+.paper { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem; padding: 1.3rem; background: var(--navy-2); border-radius: 6px; border-left: 3px solid var(--accent); }
+.paper .cover img { display: block; width: 100%; height: auto; border-radius: 3px; transition: transform .25s; } .paper .cover:hover img { transform: translateY(-4px); }
+.paper h3 { font-size: 1.2rem; line-height: 1.25; } .paper h3 a { color: var(--accent); text-decoration: none; } .paper h3 a:hover { text-decoration: underline; }
+.paper p { margin-top: .5rem; } .paper .meta { font: 400 .85rem var(--mono); }
+.paper .links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font: 400 .9rem var(--mono); }
+@media (max-width: 480px) { .paper { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem; } }
