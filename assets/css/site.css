@@ -38,7 +38,7 @@ a:hover { text-decoration-thickness: 2px; }
 .button { display: inline-block; font: 400 .95rem var(--mono); padding: .9rem 1.4rem; border: 1px solid var(--accent); border-radius: 5px; background: var(--accent); color: var(--navy); text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
 .button:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--navy-3); }
 .button.quiet { background: transparent; color: var(--accent); }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 
 /* Homepage opening */
 .intro { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
@@ -256,3 +256,14 @@ select { display: block; margin-top: .3rem; min-width: 13rem; padding: .7rem .8r
 .shots img, .pair img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--navy-3); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.4rem; } .pair figcaption { margin-top: .5rem; font-size: .95rem; }
 @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } .shots img:last-child { max-width: 15rem; } .pair { grid-template-columns: 1fr; } }
+
+/* Iconium case study */
+.browser { margin: 0 0 1.5rem; } .browser figcaption, .shot-fig figcaption { margin-top: .6rem; font-size: .97rem; }
+.browser .bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; background: var(--navy-3); border-radius: 8px 8px 0 0; font: 400 .85rem var(--mono); }
+.browser .bar i { width: .7rem; height: .7rem; border-radius: 50%; background: #60739b; } .browser .bar span { margin-left: .8rem; overflow: hidden; text-overflow: ellipsis; }
+.browser .view { height: min(70vh, 640px); overflow-y: auto; border: 1px solid var(--navy-3); border-top: 0; border-radius: 0 0 8px 8px; background: #fff; }
+.browser .view img { display: block; width: 100%; height: auto; }
+.notice { max-width: none; margin-bottom: 2.5rem; padding: 1rem 1.3rem; background: var(--navy-2); border-left: 3px solid var(--accent); border-radius: 4px; } .notice strong { color: var(--light); }
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: 1.2rem; margin: 1.2rem 0 2.2rem; } .phones img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--navy-3); }
+.shot-fig { margin: 1.2rem 0 0; } .shot-fig img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--navy-3); }
+@media (max-width: 760px) { .browser .view { height: 420px; } }

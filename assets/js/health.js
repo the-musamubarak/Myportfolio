@@ -453,7 +453,7 @@
   $('need-js').remove();
   Promise.all(['health-states.json', 'health.json', 'nigeria-states.json'].map(load)).then(function (d) {
     data = d[0]; who = d[1]; shapes = d[2]; $('board').hidden = false; $('status').className = 'live';
-    $('status').textContent = 'State figures updated ' + day(data.updated) + '. WHO figures updated ' + day(who.updated) + '. Checked for new ones every month.';
+    $('status').textContent = 'State figures updated ' + day(data.updated) + '. WHO figures updated ' + day(who.updated) + '.';
     readLink(); draw();
   }).catch(function (e) { console.error(e); $('status').className = 'saved'; $('status').textContent = 'The figures could not be loaded. Check your connection, then reload the page.'; });
 })();

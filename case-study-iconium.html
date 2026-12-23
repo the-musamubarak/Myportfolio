@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>ICONIUM online store and sales dashboard | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="How I turned a shop template into a working online store with stock control, payments and profit reports.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ICONIUM online store and sales dashboard | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="How I turned a shop template into a working online store with stock control, payments and profit reports.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/work/iconium-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="c5">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head"><h1>An online store that knows its real profit</h1><p class="lead">ICONIUM is an online phone and accessories store for DeGreat Communication Company. I built the shop customers see and the back office that tracks every order, phone and naira.</p>
+<div class="actions"><a class="button" href="https://iconium-store-mu.vercel.app/">Visit the live store</a> <a href="https://github.com/the-musamubarak/iconium-store">See the code</a></div></header>
+<figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>iconium-store-mu.vercel.app</span></div><div class="view" tabindex="0" role="region" aria-label="ICONIUM homepage, scroll to see all of it"><img src="assets/work/iconium-home.webp" width="1100" height="3958" alt="ICONIUM homepage: a green banner reading Gadgets you&rsquo;ll love, prices you&rsquo;ll trust, then new arrivals, top deals and best sellers"></div><figcaption>Scroll inside the picture to see the whole homepage.</figcaption></figure>
+<p class="notice"><strong>About the data.</strong> The products, prices, stock and orders shown here are for demonstration. The store is online, but it is not taking real customer orders yet.</p>
+
+<section class="part"><h2>The problem</h2><div><p>A phone shop needs more than a website. Its owner has to know which orders are really paid, which exact phone went to which customer, and whether the shop made a profit after costs.</p><p>I started from GoCart, a free shop template. It had screens but nothing behind them: no database, no login and no way to save an order. I kept its look and built the working system underneath.</p></div></section>
+
+<section class="part"><h2>What the owner sees</h2><div><p>The dashboard opens with 12 key figures, from revenue and profit to stock and pending orders. The owner can choose any dates and compare them with the period before.</p><figure class="shot-fig"><a href="assets/work/iconium-dashboard.webp"><img src="assets/work/iconium-dashboard.webp" width="1440" height="1325" alt="Admin dashboard with 12 key figures and charts for daily sales, payment methods, brands, categories and order status" loading="lazy"></a><figcaption>Dashboard for 24 November to 23 December 2026, using test orders.</figcaption></figure></div></section>
+
+<section class="part"><h2>Sales are not profit</h2><div><p>This was the most important reporting decision. The report starts with sales, then takes away discounts, refunds, the cost of the goods and running expenses.</p><figure class="shot-fig"><a href="assets/work/iconium-reports.webp"><img src="assets/work/iconium-reports.webp" width="1440" height="1120" alt="Profit and loss report beside a product table showing units, revenue, cost, profit and margin" loading="lazy"></a><figcaption>The report explains its own rules: sales count only when payment is confirmed.</figcaption></figure><p>Even the test orders show why this matters. One phone, the Infinix GT 20 Pro, brought in 73% of sales but kept only 13% of its price as profit. A charging cable kept 50%. A chart of sales alone would hide that.</p></div></section>
+
+<section class="part"><h2>What customers see</h2><div><h3>Finding a product</h3><p>Customers can search, sort, and filter by brand, price and stock.</p><figure class="shot-fig"><a href="assets/work/iconium-shop.webp"><img src="assets/work/iconium-shop.webp" width="1200" height="833" alt="Smartphones page with brand and price filters beside a grid of phones" loading="lazy"></a><figcaption>The smartphones page.</figcaption></figure><h3>On a phone</h3><p>On a small screen the filters fold away and products sit two to a row.</p><div class="phones"><img src="assets/work/iconium-phone-home.webp" width="585" height="996" alt="ICONIUM homepage on a phone" loading="lazy"><img src="assets/work/iconium-phone-shop.webp" width="585" height="996" alt="Smartphones page on a phone with a Filters button and two products per row" loading="lazy"></div><h3>Buying without an account</h3><p>Customers order as guests. They can pay by bank transfer and upload the receipt, or send it on WhatsApp. The code also supports paying online with Paystack. Afterwards they track the order with its number and their phone number.</p><figure class="shot-fig"><a href="assets/work/iconium-product.webp"><img src="assets/work/iconium-product.webp" width="1200" height="683" alt="Product page with price, discount, Add to cart and Buy now buttons, delivery and warranty" loading="lazy"></a><figcaption>A product page with delivery and warranty beside the price.</figcaption></figure></div></section>
+
+<section class="part"><h2>Keeping stock right</h2><div><p>Stock is held as soon as someone orders, so the same item cannot be sold twice. If payment does not arrive in time, the stock is released.</p><p>Each phone is recorded by its IMEI, the unique number every phone carries. Staff must pick the exact phone before an order can leave.</p><figure class="shot-fig"><a href="assets/work/iconium-inventory.webp"><img src="assets/work/iconium-inventory.webp" width="1440" height="900" alt="Inventory page showing units on hand, stock value at cost and at selling price, and a table of items" loading="lazy"></a><figcaption>Stock on hand, reserved and available, with its cost and selling value.</figcaption></figure><h3>Sales in the shop</h3><p>Walk-in sales go through the same system, so online and in-store stock always agree.</p><figure class="shot-fig"><a href="assets/work/iconium-sale.webp"><img src="assets/work/iconium-sale.webp" width="1200" height="788" alt="In-store sale screen with product search, customer details and payment method" loading="lazy"></a><figcaption>The in-store sale screen.</figcaption></figure></div></section>
+
+<section class="part"><h2>Decisions I can explain</h2><div><ul><li><strong>Money is stored in kobo, as whole numbers.</strong> This avoids small rounding errors in the accounts.</li><li><strong>The server sets every price.</strong> A customer cannot change a price in their browser and pay less.</li><li><strong>Six staff roles.</strong> A sales representative can record sales but cannot see profit or change bank details.</li><li><strong>History cannot be rewritten.</strong> The database refuses to edit or delete stock movements and staff activity records.</li></ul></div></section>
+
+<section class="part"><h2>Testing</h2><div><p>The project has 27 automated tests that run against a real database. They cover overselling, double payment, returns, duplicate IMEIs and the profit calculation.</p></div></section>
+
+<section class="part"><h2>Built with</h2><div><p>Next.js, React and Tailwind CSS for the pages, and PostgreSQL with 38 tables for the data. Charts use Recharts. It runs on Vercel.</p><p>The starting design is <a href="https://github.com/GreatStackDev/gocart">GoCart by GreatStack</a>, used under the MIT licence.</p></div></section>
+
+<p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="case-study-sumc.html">Next: stock and sales app</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+</body>
+</html>
