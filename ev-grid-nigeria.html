@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>Can Nigeria power electric cars | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="A study of how many electric cars Nigeria’s 2025 electricity grid could supply.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can Nigeria power electric cars | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="A study of how many electric cars Nigeria’s 2025 electricity grid could supply.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/images/logo-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="c1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head">
+<h1>Can Nigeria&rsquo;s electricity supply support electric vehicles?</h1><p class="lead">Enough for an early start, but not for a mass switch. One million electric cars would need about 10% of what the grid generated in 2025.</p><div class="actions"><a class="button" href="Publications/EV%20Grid%20Capacity%20in%20Nigeria.pdf">Read the full paper (PDF)</a><a class="button quiet" href="https://github.com/the-musamubarak/Myportfolio/tree/main/projects/ev-grid-nigeria">See the code</a></div></header>
+<figure><img class="wide-shot" src="assets/work/ev-grid.webp" width="1200" height="522" alt="One electric car needs 4,040 kWh a year, the same as the electricity generated for 23 Nigerians at 175 kWh each."><figcaption>Electricity generated for a year of average driving, compared with generation per person in 2025.</figcaption></figure>
+<div style="margin-top:3rem"><section class="part"><h2>The question</h2><div><p>Nigeria aims for 13 million electric vehicles by 2050. In 2024 about 87 million people still had no electricity. How many electric cars could the grid carry today?</p></div></section>
+<section class="part"><h2>The data</h2><div><p>Grid figures come from the electricity regulator&rsquo;s 2025 annual report. Vehicle numbers come from the National Bureau of Statistics, driving distances from the World Bank and car electricity use from the International Council on Clean Transportation.</p></div></section>
+<section class="part"><h2>The method</h2><div><p>I worked out the electricity one car needs in a year, including grid losses, and compared it with the gap between available capacity and actual generation. I then tested three charging patterns and ran 100,000 simulations. The model is in Python and the charts are in D3.js.</p></div></section>
+<section class="part"><h2>What I found</h2><div><h3>Timing changes the answer</h3><p>The gap in 2025 averaged 922 MW. It could carry almost twice as many cars if charging is spread across the night.</p><dl class="bars"><div><dt>After work</dt><dd style="--v:0.180">360,000</dd></div><div><dt>9am to 4pm</dt><dd style="--v:0.290">580,000</dd></div><div><dt>10pm to 6am</dt><dd style="--v:0.335">670,000</dd></div><div><dt>All day, evenly</dt><dd style="--v:1.000">2.0 million</dd></div></dl><p class="cap">Electric cars the average 2025 gap could supply, by when they charge. Even use all day is a theoretical limit.</p><h3>Supply per person has stood still</h3><p>Nigeria generated 174 kWh per person in 2015 and 175 kWh in 2025. Without new supply, cars would compete with homes.</p><h3>Some homes could not charge a car</h3><p>With only four hours of supply a day, a home could provide just over half of what average driving needs.</p></div></section>
+<section class="part"><h2>What it means</h2><div><p>Manage charging from the start, and begin with motorcycles and fleets. Replacing all 4.9 million private vehicles would take about half of the grid&rsquo;s 2025 output.</p></div></section>
+<section class="part"><h2>How far to trust it</h2><div><p>In 90% of the simulations, one million cars needed between 5% and 16% of generation. The vehicle count is from 2018 and the driving data from 2012 or earlier. The charging patterns are my assumptions, and local transformers were not modelled.</p><p>This is independent research and has not been peer reviewed.</p></div></section>
+</div>
+<p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="nitda-file-tracking.html">Next: where project files get stuck</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+</body>
+</html>
