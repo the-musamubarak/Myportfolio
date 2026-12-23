@@ -6,7 +6,7 @@
 |---|---|
 | `update_states.py` | Fetches 30 survey measures for 36 states, the FCT, six zones and Nigeria. Saves `assets/data/health-states.json` |
 | `update.py` | Fetches WHO's yearly and COVID figures. Saves `assets/data/health.json` |
-| `.github/workflows/update-health-data.yml` | Runs both on the 3rd of each month |
+| `.github/workflows/update-health-data.yml` | Runs both when started by hand |
 | `assets/js/health.js` | Filters, cards, charts, table, downloads and pictures |
 | `assets/js/health-map.js` | The 3D map |
 | `assets/js/charts.js` | Line and bar charts |

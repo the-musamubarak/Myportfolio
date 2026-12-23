@@ -1,8 +1,6 @@
-# Fetches the newest health figures for the dashboard on the 3rd of each month.
+# Fetches the newest health figures for the dashboard. Runs only when started by hand.
 name: Update health data
 on:
-  schedule:
-    - cron: "17 5 3 * *"
   workflow_dispatch:
 permissions:
   contents: write
