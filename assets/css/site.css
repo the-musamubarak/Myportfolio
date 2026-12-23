@@ -278,3 +278,4 @@ select { display: block; margin-top: .3rem; min-width: 13rem; padding: .7rem .8r
 .paper p { margin-top: .5rem; } .paper .meta { font: 400 .85rem var(--mono); }
 .paper .links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font: 400 .9rem var(--mono); }
 @media (max-width: 480px) { .paper { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem; } }
+.about-text p { text-align: justify; hyphens: auto; }
