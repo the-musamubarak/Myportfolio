@@ -1,4 +1,4 @@
-# Fetches WHO's newest figures for the health dashboard on the 3rd of each month.
+# Fetches the newest health figures for the dashboard on the 3rd of each month.
 name: Update health data
 on:
   schedule:
@@ -12,11 +12,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 projects/health-dashboard/update.py
+      - name: Figures for all Nigeria (WHO)
+        run: python3 projects/health-dashboard/update.py
+      - name: Figures for each state (The DHS Program)
+        if: always()
+        run: python3 projects/health-dashboard/update_states.py
       - name: Save the new figures if they changed
+        if: always()
         run: |
-          git diff --quiet -- assets/data/health.json && exit 0
+          git diff --quiet -- assets/data && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update health data from WHO" -- assets/data/health.json
+          git commit -m "Update health data" -- assets/data
           git push

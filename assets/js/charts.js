@@ -22,6 +22,7 @@ var Charts = (function () {
   }
   // kind: line, bars or stack. series: [{name, color, points, faint}]
   // o.x writes the x labels, o.target draws a dashed goal line, and a point with none: true has no report.
+  // o.join draws the line across years with no survey, and marks each survey with a dot.
   function chart(id, kind, series, o) {
     var box = document.getElementById(id), W = Math.max(260, box.clientWidth), H = o.height || 270, T = 14, B = 28, R = 12;
     series = series.filter(function (s) { return s.points.length; });
@@ -35,12 +36,16 @@ var Charts = (function () {
     var band = (W - L - R) / xs.length, bars = kind !== 'line';
     var x = function (v) { return bars ? L + band * (xs.indexOf(v) + .5) : L + (W - L - R) * (v - xs[0]) / ((last(xs) - xs[0]) || 1); };
     var y = function (v) { return T + (H - T - B) * (hi - v) / (hi - lo); };
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', tabindex: 0, 'aria-label': o.label + ' Use the left and right arrow keys to read each ' + (o.x ? 'month.' : 'year.') });
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', tabindex: 0, 'aria-label': o.label + ' Use the left and right arrow keys to read each ' + (o.x ? 'month.' : o.join ? 'survey.' : 'year.') });
     t.forEach(function (v) {
       svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v === 0 ? 'base' : 'grid' }), el('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, o.axis(v)));
     });
     var every = Math.ceil(xs.length / ((W - L) / (o.x ? 96 : 52)));
-    xs.forEach(function (v, i) { if ((xs.length - 1 - i) % every === 0) svg.append(el('text', { x: Math.min(x(v), W - (o.x ? 28 : 17)), y: H - 7, 'text-anchor': 'middle' }, named(v))); });
+    var shown = Infinity;
+    xs.slice().reverse().forEach(function (v, i) {
+      if (o.join ? shown - x(v) < 40 : i % every !== 0) return;
+      shown = x(v); svg.append(el('text', { x: Math.min(x(v), W - (o.x ? 34 : 17)), y: H - 7, 'text-anchor': 'middle' }, named(v)));
+    });
     var hair = el('line', { y1: T, y2: H - B, class: 'hair', visibility: 'hidden' }); svg.append(hair);
     if (bars) {
       xs.forEach(function (v) {
@@ -55,7 +60,8 @@ var Charts = (function () {
     } else {
       series.slice().sort(function (a, b) { return (b.faint ? 1 : 0) - (a.faint ? 1 : 0); }).forEach(function (s) {
         var d = '', prev = null;
-        s.points.forEach(function (p) { d += (prev === p.x - 1 ? 'L' : 'M') + x(p.x).toFixed(1) + ' ' + y(p.y).toFixed(1); prev = p.x; });
+        s.points.forEach(function (p) { d += (prev === p.x - 1 || (o.join && prev != null) ? 'L' : 'M') + x(p.x).toFixed(1) + ' ' + y(p.y).toFixed(1); prev = p.x; });
+        if (o.join) s.points.forEach(function (p) { svg.append(el('circle', { cx: x(p.x), cy: y(p.y), r: 3.5, fill: s.color })); });
         var e = last(s.points);
         svg.append(el('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': s.faint ? 1.5 : 3, 'stroke-linejoin': 'round', opacity: s.faint ? .6 : 1 }),
           el('circle', { cx: x(e.x), cy: y(e.y), r: s.faint ? 3 : 5, fill: s.color }));

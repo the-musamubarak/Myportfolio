@@ -14,7 +14,7 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
 (async () => {
   await new Promise(r => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/`;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); // draws the 3D map without a graphics card
   const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
   // Only local files are under test; outside services are not.
   await page.route('**/*', r => /localhost|fonts\.g/.test(r.request().url()) ? r.continue() : r.abort());
@@ -38,7 +38,7 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
     for (const u of new Set(d.refs.filter(u => u.startsWith(base)))) {
       const [p, h] = u.slice(base.length).split('#'); const file = path.join(root, decodeURIComponent(p.split('?')[0]) || 'index.html');
       if (!fs.existsSync(file)) fails.push(`${f}: broken link ${p}`);
-      else if (h && file.endsWith('.html')) ok(new RegExp(`id="${h}"`).test(fs.readFileSync(file, 'utf8')), `${f}: missing anchor #${h}`);
+      else if (h && file.endsWith('.html')) ok(new RegExp(`(id|data-page)="${h}"`).test(fs.readFileSync(file, 'utf8')), `${f}: missing anchor #${h}`);
     }
   }
   for (const h of ['portfolio', 'resume', 'blog', 'contact', 'about', 'nonsense']) {
@@ -73,21 +73,40 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
     ok(!errs.length, `economy ${mode}: ${errs}`); await eco.close();
   }
 
-  // Health dashboard: every page draws, at every starting year, and a missing file is admitted.
-  const health = await browser.newPage({ viewport: { width: 360, height: 800 } }); const herr = []; health.on('pageerror', e => herr.push(e.message));
-  await health.goto(base + 'health-dashboard.html'); await health.waitForSelector('#board:not([hidden])');
-  ok(await health.evaluate(() => document.querySelector('#status').className) === 'live', 'health: did not load');
-  for (const t of ['overview', 'malaria', 'vaccines', 'tb', 'covid']) {
-    await health.click('#tab-' + t);
-    for (const y of t === 'covid' ? ['2000'] : ['2000', '2010', '2015']) {
-      if (t !== 'covid') await health.selectOption('#since', y);
-      const v = await health.evaluate(t => { const p = document.querySelector('#page-' + t); return { empty: [...p.querySelectorAll('.panel > div')].filter(d => !d.querySelector('svg path, svg rect')).map(d => d.id), html: p.innerHTML, over: document.documentElement.scrollWidth - innerWidth, open: document.querySelectorAll('.page:not([hidden])').length }; }, t);
-      ok(!v.empty.length, `health ${t} ${y}: empty charts ${v.empty}`); ok(!/NaN|undefined|Infinity/.test(v.html), `health ${t} ${y}: bad output`);
-      ok(v.over <= 0, `health ${t}: scrolls sideways`); ok(v.open === 1, `health ${t}: ${v.open} pages open`);
+  // Health dashboard: every page, measure and year draws; filters, links, map clicks, pictures and failures behave.
+  const states = JSON.parse(fs.readFileSync('assets/data/health-states.json', 'utf8'));
+  const bad = () => { const m = document.querySelector('main'); return /NaN|undefined|Infinity/.test(m.innerHTML) || document.documentElement.scrollWidth > innerWidth || [...m.querySelectorAll('.panel')].some(d => d.offsetParent && !d.querySelector('svg, .empty')); };
+  await Promise.all([[360, 'flat'], [1440, 'flat']].map(async ([w, view]) => {
+    const h = await browser.newPage({ viewport: { width: w, height: 800 } }); const errs = []; h.on('pageerror', e => errs.push(e.message));
+    for (const t of ['overview', 'malaria', 'vaccines', 'children', 'mothers', 'water']) {
+      await h.goto('about:blank'); await h.goto(`${base}health-dashboard.html#${t}?view=${view}`); await h.waitForSelector('#board:not([hidden])');
+      for (const m of await h.$$eval('#measure option', o => o.map(x => x.value))) {
+        await h.selectOption('#measure', m); const n = await h.$$eval('#years button', b => b.length); ok(n === Object.keys(states.measures[m].years).length, `health ${m}: wrong years`);
+        for (let i = 0; i < n; i++) { await h.click(`#years button:nth-child(${i + 1})`); ok(!await h.evaluate(bad), `health ${t} ${m} year ${i} at ${w}px: bad output`); }
+        const y = await h.textContent('#years [aria-pressed=true]'), v = states.measures[m].years[y].v[states.places.indexOf('Kano')];
+        await h.selectOption('#place', 'Kano'); ok((await h.textContent('#profile-big')).startsWith(/per 1,000/.test(await h.textContent('#profile-big')) ? String(Math.round(v)) : String(+v.toFixed(1))), `health ${m}: Kano shows the wrong figure`);
+        ok(await h.$$eval('#rank li', l => l.length) === 37 && await h.$$eval('#matrix-body tr', l => l.length) === 37, `health ${m}: not all 37 shown`);
+        await h.selectOption('#place', 'North West'); ok(await h.$$eval('#rank li', l => l.length) === 7, `health ${m}: zone filter`); await h.selectOption('#place', 'Nigeria');
+      }
     }
+    for (const t of ['tb', 'covid', 'yearly']) {
+      await h.click(`nav [data-page=${t}]`); await h.waitForFunction(t => document.querySelector(`nav [data-page=${t}]`).hasAttribute('aria-current'), t);
+      ok(!await h.evaluate(bad), `health ${t} at ${w}px: bad output`); await h.selectOption('#from', '2022'); ok(!await h.evaluate(bad), `health ${t} from 2022: bad output`); await h.selectOption('#to', '2022'); ok(!await h.evaluate(bad), `health ${t} only 2022: bad output`);
+    }
+    ok(!errs.length, `health ${w}px: ${errs}`); await h.close();
+  }));
+  const map = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const merr = []; map.on('pageerror', e => merr.push(e.message));
+  await map.goto(base + 'health-dashboard.html#malaria?place=Kano&vs=Lagos&year=2018'); await map.waitForSelector('#map canvas');
+  ok(await map.textContent('#profile-title') === 'Kano' && await map.textContent('#years [aria-pressed=true]') === '2018' && await map.inputValue('#vs') === 'Lagos', 'health: shared link not restored');
+  await map.waitForTimeout(500); await map.locator('#map').scrollIntoViewIfNeeded(); const area = await map.locator('#map canvas').boundingBox(); await map.mouse.click(area.x + area.width / 2, area.y + area.height / 2);
+  await map.waitForTimeout(300); ok(!['Kano', 'All Nigeria'].includes(await map.textContent('#profile-title')), 'health: clicking the 3D map picks nothing');
+  for (const how of ['#snap-all', '#map-card .mini', '#download']) {
+    if (how === '#snap-all') await map.click('#snap'); const [d] = await Promise.all([map.waitForEvent('download', { timeout: 30000 }), map.click(how)]);
+    ok(fs.statSync(await d.path()).size > 5000, `health: ${how} saved an empty file`);
   }
-  ok(!herr.length, `health: ${herr}`); await health.close();
-  const lost = await browser.newPage(); await lost.route('**/health.json', r => r.abort()); await lost.goto(base + 'health-dashboard.html');
+  ok(!merr.length, `health map: ${merr}`); await map.close();
+  const no3d = await browser.newPage(); await no3d.route('**/health-map.js', r => r.abort()); await no3d.goto(base + 'health-dashboard.html'); await no3d.waitForSelector('svg.flat'); ok(await no3d.$$eval('.flat path', p => p.length) === 37, 'health: no flat map when 3D fails'); await no3d.close();
+  const lost = await browser.newPage(); await lost.route('**/health-states.json', r => r.abort()); await lost.goto(base + 'health-dashboard.html');
   await lost.waitForSelector('#status.saved'); ok(/could not be loaded/.test(await lost.textContent('#status')), 'health: missing data not explained'); await lost.close();
 
   await page.goto(base + 'food-price-tracker.html'); await page.waitForSelector('#tracker:not([hidden])');
