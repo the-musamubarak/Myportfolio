@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <title>Zorbit Ledger, the online shop book | Musa Mubarak Abdulaziz</title>
+  <meta name="description" content="A shop book I designed and built for Nigerian shops: stock, sales, debts and profit, with a live demo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zorbit Ledger, the online shop book | Musa Mubarak Abdulaziz">
+  <meta property="og:description" content="A shop book I designed and built for Nigerian shops: stock, sales, debts and profit, with a live demo.">
+  <meta property="og:image" content="https://themusamubarak.name.ng/assets/work/ledger-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Schibsted+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="c1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="site-name" href="index.html">Musa Mubarak Abdulaziz</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a><a href="assets/cv/Musa-Mubarak-Abdulaziz-CV.pdf">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<header class="case-head"><h1>A shop book that knows who owes you</h1><p class="lead">Zorbit Ledger is a web app I designed and built for Nigerian shops, through my company Zorbit Technology. Staff record sales from any phone. The owner sees stock, debts and profit.</p>
+<div class="actions"><a class="button" href="https://zorbit-ledger.vercel.app/">Try the live demo</a></div></header>
+<figure class="shot-fig"><a href="assets/work/ledger-today.webp"><img src="assets/work/ledger-today.webp" width="1440" height="1012" alt="Today page with sales, money received, profit and what customers owe"></a><figcaption>The Today page. Every picture here shows a made-up sample shop.</figcaption></figure>
+
+<section class="part"><h2>Try it yourself</h2><div><p>The demo runs entirely in your browser, so you can change anything. Nothing is saved.</p><ul><li><strong>Owner:</strong> owner@example.com, password ledger-owner. Sees profit, cost prices and reports.</li><li><strong>Staff:</strong> staff@example.com, password ledger-staff. Sells and records payments, without seeing cost prices or profit.</li></ul><figure class="shot-fig"><a href="assets/work/ledger-login.webp"><img src="assets/work/ledger-login.webp" width="1440" height="1012" alt="Demo login page showing the owner and staff logins" loading="lazy"></a><figcaption>Both logins are on the login page, so no sign-up is needed.</figcaption></figure><p>You can also go straight to the <a href="https://zorbit-ledger.vercel.app/?shop=grocery">grocery shop</a> or the <a href="https://zorbit-ledger.vercel.app/?shop=building">building materials shop</a>.</p></div></section>
+
+<section class="part"><h2>The problem</h2><div><p>Many shops keep stock, sales and debts in a notebook. The owner finds out what sold by counting, remembers debts from memory, and guesses the profit.</p><p>I had already built <a href="case-study-sumc.html">an offline system for a security doors shop in Kaduna</a>. Zorbit Ledger takes what I learnt there to other kinds of shops, on any phone or computer.</p></div></section>
+
+<section class="part"><h2>Selling a carton and a few pieces</h2><div><p>Groceries are bought by the carton and sold by the piece. Ledger always counts in pieces, so one sale can hold a carton and two loose packs, and the stock and profit still agree.</p><figure class="shot-fig"><a href="assets/work/ledger-sell.webp"><img src="assets/work/ledger-sell.webp" width="1440" height="1012" alt="A sale with one carton of noodles, two loose packs and a mudu of beans" loading="lazy"></a><figcaption>One sale with a carton, loose pieces and a mudu of beans.</figcaption></figure></div></section>
+
+<section class="part"><h2>What each trade needs</h2><div><h3>Phones</h3><p>Every phone sold carries its IMEI. When a customer comes back with a fault, one search shows when it was sold and to whom. The receipt goes to the customer on WhatsApp.</p><div class="phones"><img src="assets/work/ledger-phone-imei.webp" width="585" height="1266" alt="Payment page on a phone with the IMEI of the phone being sold" loading="lazy"><img src="assets/work/ledger-phone-receipt.webp" width="585" height="1266" alt="A recorded sale with a button to send the receipt on WhatsApp" loading="lazy"></div><h3>Groceries</h3><p>Ledger warns 30 days before goods expire, and assumes the soonest date sells first.</p><div class="phones"><img src="assets/work/ledger-phone-products.webp" width="585" height="1266" alt="Products with piece prices, carton prices and expiry dates" loading="lazy"><img src="assets/work/ledger-phone-expiry.webp" width="585" height="1266" alt="Goods that have expired or will expire soon" loading="lazy"></div></div></section>
+
+<section class="part"><h2>Reports the owner can use</h2><div><p>The owner can pick any dates and see sales, profit, best sellers, returned goods and how old each debt is. The lists download for Excel.</p><figure class="shot-fig"><a href="assets/work/ledger-reports.webp"><img src="assets/work/ledger-reports.webp" width="1440" height="1012" alt="Reports page with three months of sales, profit and top products" loading="lazy"></a><figcaption>Three months of sales in the sample phone shop.</figcaption></figure></div></section>
+
+<section class="part"><h2>Decisions I can explain</h2><div><ul><li><strong>Profit uses the cost on the day of the sale.</strong> A later price change never rewrites past profit.</li><li><strong>A sale is never recorded twice.</strong> If the network drops and staff press the button again, the first record stands.</li><li><strong>Each shop has its own database file.</strong> One shop&rsquo;s records can never appear in another&rsquo;s.</li><li><strong>The server enforces the staff rules.</strong> Cost prices are never sent to a staff phone, rather than just hidden on the screen.</li></ul></div></section>
+
+<section class="part"><h2>Testing</h2><div><p>The project has 195 automated tests. They cover overselling, part payments, returns, cartons, expiry dates, IMEI numbers and who can see what. The same shop rules are tested again on the database the demo uses in your browser.</p></div></section>
+
+<section class="part"><h2>Built with</h2><div><p>React and TypeScript for the pages, Node.js and SQLite for the data. The demo runs SQLite inside the browser and is hosted on Vercel.</p></div></section>
+
+<p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="case-study-sumc.html">Next: the offline system it grew from</a></p>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Musa Mubarak Abdulaziz, data analyst, Abuja, Nigeria</span>
+  <span><a href="mailto:musamubarak350@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/the-musamubarak/">LinkedIn</a> &nbsp; <a href="https://x.com/Musamubarak_">X</a></span>
+</div></footer>
+</body>
+</html>
