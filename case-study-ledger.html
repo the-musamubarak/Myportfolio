@@ -28,13 +28,27 @@
 </div></header>
 <main id="main">
 <div class="wrap">
-<header class="case-head"><h1>A shop book that knows who owes you</h1><p class="lead">Zorbit Ledger is a web app I designed and built for Nigerian shops, through my company Zorbit Technology. Staff record sales from any phone. The owner sees stock, debts and profit.</p>
+<header class="case-head"><h1>A shop book that knows who owes you</h1><p class="lead">Zorbit Ledger is shop software I designed and built for Nigerian shops, through my company Zorbit Technology. Staff record sales. The owner sees stock, debts and profit, online or offline.</p>
 <div class="actions"><a class="button" href="https://zorbit-ledger.vercel.app/">Try the live demo</a> <a href="https://github.com/the-musamubarak/zorbit-ledger-demo">See the demo on GitHub</a></div></header>
 <figure class="shot-fig"><a href="assets/work/ledger-today.webp"><img src="assets/work/ledger-today.webp" width="1440" height="1012" alt="Today page with sales, money received, profit and what customers owe"></a><figcaption>The Today page. Every picture here shows a made-up sample shop.</figcaption></figure>
 
-<section class="part"><h2>Try it yourself</h2><div><p>The demo runs entirely in your browser, so you can change anything. Nothing is saved.</p><ul><li><strong>Owner:</strong> owner@example.com, password ledger-owner. Sees profit, cost prices and reports.</li><li><strong>Staff:</strong> staff@example.com, password ledger-staff. Sells and records payments, without seeing cost prices or profit.</li></ul><figure class="shot-fig"><a href="assets/work/ledger-login.webp"><img src="assets/work/ledger-login.webp" width="1440" height="1012" alt="Demo login page showing the owner and staff logins" loading="lazy"></a><figcaption>Both logins are on the login page, so no sign-up is needed.</figcaption></figure><p>You can also go straight to the <a href="https://zorbit-ledger.vercel.app/?shop=grocery">grocery shop</a> or the <a href="https://zorbit-ledger.vercel.app/?shop=building">building materials shop</a>.</p></div></section>
+<section class="part" id="versions"><h2>Two versions</h2><div><p>The same shop book, online or offline. A shop chooses by how it works.</p>
+<div class="versions">
+  <div><div class="v-shot v-phones"><img src="assets/work/ledger-phone-debts.webp" width="585" height="1266" alt="Ledger Online on a phone, showing which customers owe money" loading="lazy"><img src="assets/work/ledger-phone-receipt.webp" width="585" height="1266" alt="Ledger Online on a phone, with a WhatsApp receipt ready to send" loading="lazy"></div>
+    <h3>Ledger Online</h3>
+    <p>For owners who want to see the shop from anywhere, and staff who sell on their phones.</p>
+    <dl><div><dt>Works on</dt><dd>Any phone or computer</dd></div><div><dt>Internet</dt><dd>Needed</dd></div><div><dt>Staff</dt><dd>Several people can sell at once, each on their own device</dd></div><div><dt>To start</dt><dd>Log in on a website, with nothing to install</dd></div></dl>
+    <a href="https://zorbit-ledger.vercel.app/">Try the live demo</a></div>
+  <div><div class="v-shot"><img src="assets/work/ledger-sell.webp" width="1440" height="1012" alt="Recording a sale on a computer, as in Ledger Offline" loading="lazy"></div>
+    <h3>Ledger Offline</h3>
+    <p>For shops with poor network, or owners who want the records kept in the shop.</p>
+    <dl><div><dt>Works on</dt><dd>One Windows computer</dd></div><div><dt>Internet</dt><dd>Not needed, except to send WhatsApp messages</dd></div><div><dt>Staff</dt><dd>Everyone shares the computer, each with their own login</dd></div><div><dt>To start</dt><dd>I help install it on the shop&rsquo;s computer</dd></div></dl>
+    <a href="https://wa.me/message/46GKY26SZUWDL1">Ask for the offline version</a></div>
+</div></div></section>
 
-<section class="part"><h2>The problem</h2><div><p>Many shops keep stock, sales and debts in a notebook. The owner finds out what sold by counting, remembers debts from memory, and guesses the profit.</p><p>I had already built <a href="case-study-sumc.html">an offline system for a security doors shop in Kaduna</a>. Zorbit Ledger takes what I learnt there to other kinds of shops, on any phone or computer.</p></div></section>
+<section class="part"><h2>Try it yourself</h2><div><p>The demo is the online version. It runs entirely in your browser, so you can change anything. Nothing is saved.</p><ul><li><strong>Owner:</strong> owner@example.com, password ledger-owner. Sees profit, cost prices and reports.</li><li><strong>Staff:</strong> staff@example.com, password ledger-staff. Sells and records payments, without seeing cost prices or profit.</li></ul><figure class="shot-fig"><a href="assets/work/ledger-login.webp"><img src="assets/work/ledger-login.webp" width="1440" height="1012" alt="Demo login page showing the owner and staff logins" loading="lazy"></a><figcaption>Both logins are on the login page, so no sign-up is needed.</figcaption></figure><p>You can also go straight to the <a href="https://zorbit-ledger.vercel.app/?shop=grocery">grocery shop</a> or the <a href="https://zorbit-ledger.vercel.app/?shop=building">building materials shop</a>.</p></div></section>
+
+<section class="part"><h2>The problem</h2><div><p>Many shops keep stock, sales and debts in a notebook. The owner finds out what sold by counting, remembers debts from memory, and guesses the profit.</p><p>I had already built <a href="case-study-sumc.html">an offline system for a security doors shop in Kaduna</a>. Zorbit Ledger takes what I learnt there to other kinds of shops, on any phone or computer, and in a new offline version.</p></div></section>
 
 <section class="part"><h2>Selling a carton and a few pieces</h2><div><p>Groceries are bought by the carton and sold by the piece. Ledger always counts in pieces, so one sale can hold a carton and two loose packs, and the stock and profit still agree.</p><figure class="shot-fig"><a href="assets/work/ledger-sell.webp"><img src="assets/work/ledger-sell.webp" width="1440" height="1012" alt="A sale with one carton of noodles, two loose packs and a mudu of beans" loading="lazy"></a><figcaption>One sale with a carton, loose pieces and a mudu of beans.</figcaption></figure></div></section>
 
@@ -44,9 +58,9 @@
 
 <section class="part"><h2>Decisions I can explain</h2><div><ul><li><strong>Profit uses the cost on the day of the sale.</strong> A later price change never rewrites past profit.</li><li><strong>A sale is never recorded twice.</strong> If the network drops and staff press the button again, the first record stands.</li><li><strong>Each shop has its own database file.</strong> One shop&rsquo;s records can never appear in another&rsquo;s.</li><li><strong>The server enforces the staff rules.</strong> Cost prices are never sent to a staff phone, rather than just hidden on the screen.</li></ul></div></section>
 
-<section class="part"><h2>Testing</h2><div><p>The project has 195 automated tests. They cover overselling, part payments, returns, cartons, expiry dates, IMEI numbers and who can see what. The same shop rules are tested again on the database the demo uses in your browser.</p></div></section>
+<section class="part"><h2>Testing</h2><div><p>The project has 288 automated tests. They cover overselling, part payments, returns, cartons, expiry dates, IMEI numbers and who can see what. The same shop rules are tested again on the databases that the demo and the offline version use.</p></div></section>
 
-<section class="part"><h2>Built with</h2><div><p>React and TypeScript for the pages, Node.js and SQLite for the data. The demo runs SQLite inside the browser and is hosted on Vercel.</p></div></section>
+<section class="part"><h2>Built with</h2><div><p>React and TypeScript for the pages, Node.js and SQLite for the data. Electron turns the same pages into the offline Windows app. The demo runs SQLite inside the browser and is hosted on Vercel.</p></div></section>
 
 <p class="next"><a href="index.html#work">All selected work</a> &nbsp; <a href="case-study-sumc.html">Next: the offline system it grew from</a></p>
 </div>
