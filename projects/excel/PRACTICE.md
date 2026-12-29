@@ -26,6 +26,29 @@ Open each workbook next to this page and find the formula it talks about.
 - **Does the pay chart prove unfair pay?** No. It compares people at the same level, but not their experience or department. It shows where to look.
 - **Why no names?** Staff data is private. IDs are enough for the analysis.
 
+## Loans (Loan-Portfolio.xlsx)
+- **What does "at risk" mean?** The whole unpaid balance of every loan more than 30 days late, not only the missed payments. Banks call it portfolio at risk, or PAR 30.
+- **Why set money aside?** Some late loans will never be repaid. The bank counts that likely loss early. Older debts need more.
+- **What does `PMT` do?** It gives the equal monthly payment for a loan, from the rate, the number of months and the amount.
+- **Why do the calculator and the bank's loans give different interest?** The bank's loans charge interest on the original amount (a flat rate). The calculator charges it on what is left (a reducing balance), so the same rate costs less.
+- **Why look at loans by the quarter they were paid out?** It shows when lending decisions got worse, even if the total still looks healthy.
+
+## Deliveries (Delivery-Performance.xlsx)
+- **How is on time worked out?** Deliveries that arrived by the promised day, divided by all deliveries. Returned orders are shown separately.
+- **Why are "arrived before sent" orders left out?** One of the dates is wrong and nobody knows which, so any answer would be a guess.
+- **Is the cheapest carrier the best choice?** Not always. Add refunds, then ask what a lost customer costs.
+- **Why put the reasons in order?** The first few usually explain most delays, so you know what to fix first.
+
+## School (Student-Results.xlsx)
+- **Why is a missing exam mark not zero?** The student did not score zero. Counting it as zero would pull down the average unfairly.
+- **What does a correlation of about 0.5 say?** Students who attend more tend to score more, but with many exceptions. It does not prove the cause.
+- **How does `LOOKUP` give the grade?** It finds the last starting mark that is not above the score. The list must go from lowest to highest.
+
+## Clinic (Clinic-Waiting-Times.xlsx)
+- **Why the middle wait (median) and the slowest 1 in 10?** The middle shows a typical visit. The slowest tenth shows how bad it gets.
+- **Why divide arrivals by the number of open days?** The clinic did not open the same number of Mondays and Saturdays, so totals would mislead.
+- **What does the what-if test assume?** That moved patients wait as long as afternoon patients do now. If the afternoon fills up, the saving is smaller.
+
 ## Africa, food prices and sales
 - **Why the median for food prices?** One market with an odd price would pull an average.
 - **Why compare each market with itself a year earlier?** Otherwise a change in which markets reported would look like a change in price.

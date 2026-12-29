@@ -1,19 +1,19 @@
 """Open a finished workbook in LibreOffice, take the dashboard picture and test it.
 
-/usr/bin/python3 office.py africa|food|sales|accounts|project|staff picture-folder"""
+/usr/bin/python3 office.py africa|food|sales|accounts|project|staff|loans|delivery|school|clinic picture-folder"""
 import atexit, csv, datetime as dt, json, os, re, statistics as st, subprocess, sys, tempfile, time
 from collections import defaultdict
 import uno
 from com.sun.star.beans import PropertyValue
 
 which, out = sys.argv[1:3]
-NAME = {'africa': 'Africa-Economic-Pulse', 'food': 'Borno-Yobe-Food-Prices', 'sales': 'Retail-Sales-Clean-Up', 'accounts': 'Monthly-Accounts', 'project': 'Project-Monitoring', 'staff': 'Staff-Report'}[which]
+NAME = {'africa': 'Africa-Economic-Pulse', 'food': 'Borno-Yobe-Food-Prices', 'sales': 'Retail-Sales-Clean-Up', 'accounts': 'Monthly-Accounts', 'project': 'Project-Monitoring', 'staff': 'Staff-Report', 'loans': 'Loan-Portfolio', 'delivery': 'Delivery-Performance', 'school': 'Student-Results', 'clinic': 'Clinic-Waiting-Times'}[which]
 here = os.path.dirname(os.path.abspath(__file__))
 path = os.path.normpath(f'{here}/../../assets/excel/{NAME}.xlsx')
 P = lambda n, v: PropertyValue(Name=n, Value=v)
 tmp, pipe = tempfile.mkdtemp(), f'xl{which}{os.getpid()}'
-proc = subprocess.Popen(['soffice', f'-env:UserInstallation=file://{tmp}/p', '--headless', '--norestore', f'--accept=pipe,name={pipe};urp;'], stderr=subprocess.DEVNULL)
-atexit.register(lambda: proc.poll() is None and proc.kill())       # never leave the program running
+proc = subprocess.Popen(['soffice', f'-env:UserInstallation=file://{tmp}/p', '--headless', '--norestore', f'--accept=pipe,name={pipe};urp;'], stderr=subprocess.DEVNULL, start_new_session=True)
+atexit.register(lambda: proc.poll() is None and os.killpg(proc.pid, 9))       # never leave the program running
 ctx = uno.getComponentContext()
 res = ctx.ServiceManager.createInstanceWithContext('com.sun.star.bridge.UnoUrlResolver', ctx)
 for _ in range(120):
@@ -193,6 +193,9 @@ elif which == 'staff':
         for i, l in enumerate(('Junior', 'Officer', 'Senior', 'Manager')):
             for c, s in (('B', 'Woman'), ('C', 'Man')): v = [p[7] for p in now if p[2] == l and p[3] == s]; check(f'{w} pay {l} {s}', val(M, f'{c}{97 + i}'), st.median(v) if len(v) >= 3 else None)
     check('twice', val(M, 'B110'), float(T['twice'])); check('not recognised', val(M, 'B111'), 0.0); print('   ', [val(M, f'{c}{r}') for r in range(104, 109) for c in 'AB']); pivots(3)
+elif which in ('loans', 'delivery', 'school', 'clinic'):
+    import office_more
+    getattr(office_more, which)(sys.modules['__main__'])
 else:
     truth = json.load(open(f'{out}/sales-truth.json'))        # the tidy orders, before the mess was added
     clean = {r[1]: r for r in rows('Clean Data', 'P') if r[11] == 1}
