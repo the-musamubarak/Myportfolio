@@ -1,18 +1,19 @@
 """Open a finished workbook in LibreOffice, take the dashboard picture and test it.
 
-/usr/bin/python3 office.py africa|food|sales picture-folder"""
-import csv, datetime as dt, os, re, statistics as st, subprocess, sys, tempfile, time
+/usr/bin/python3 office.py africa|food|sales|accounts|project|staff picture-folder"""
+import atexit, csv, datetime as dt, json, os, re, statistics as st, subprocess, sys, tempfile, time
 from collections import defaultdict
 import uno
 from com.sun.star.beans import PropertyValue
 
 which, out = sys.argv[1:3]
-NAME = {'africa': 'Africa-Economic-Pulse', 'food': 'Borno-Yobe-Food-Prices', 'sales': 'Retail-Sales-Clean-Up'}[which]
+NAME = {'africa': 'Africa-Economic-Pulse', 'food': 'Borno-Yobe-Food-Prices', 'sales': 'Retail-Sales-Clean-Up', 'accounts': 'Monthly-Accounts', 'project': 'Project-Monitoring', 'staff': 'Staff-Report'}[which]
 here = os.path.dirname(os.path.abspath(__file__))
 path = os.path.normpath(f'{here}/../../assets/excel/{NAME}.xlsx')
 P = lambda n, v: PropertyValue(Name=n, Value=v)
 tmp, pipe = tempfile.mkdtemp(), f'xl{which}{os.getpid()}'
 proc = subprocess.Popen(['soffice', f'-env:UserInstallation=file://{tmp}/p', '--headless', '--norestore', f'--accept=pipe,name={pipe};urp;'], stderr=subprocess.DEVNULL)
+atexit.register(lambda: proc.poll() is None and proc.kill())       # never leave the program running
 ctx = uno.getComponentContext()
 res = ctx.ServiceManager.createInstanceWithContext('com.sun.star.bridge.UnoUrlResolver', ctx)
 for _ in range(120):
@@ -21,7 +22,7 @@ for _ in range(120):
     except Exception:
         time.sleep(.25)
 desk = c.ServiceManager.createInstanceWithContext('com.sun.star.frame.Desktop', c)
-doc = desk.loadComponentFromURL(f'file://{path}', '_blank', 0, (P('Hidden', True),))
+doc = desk.loadComponentFromURL(f'file://{path}', '_blank', 0, (P('Hidden', True), P('ReadOnly', True)))
 S = doc.Sheets
 D, M = S.getByName('Dashboard'), S.getByName('Model')
 bad, n = [], 0
@@ -131,9 +132,68 @@ elif which == 'food':
         ps = sorted(now.values())
         for i in range(min(7, len(ps))): check(f'{w} cheap {i}', val(M, f'K{42 + i}'), ps[i], 1e-4); check(f'{w} dear {i}', val(M, f'Q{42 + i}'), ps[-1 - i], 1e-4)
     pivots(2)
+elif which == 'accounts':
+    T = json.load(open(f'{out}/accounts-truth.json')); g = lambda c, m: T['net'].get(f'{c}|{m}', 0)
+    MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(); codes = sorted({int(k.split('|')[0]) for k in T['net']}); d_ = dt.date.fromisoformat
+    for m in range(13): check('balanced', sum(g(c, m) for c in codes), 0)
+    for m in (11, 12, 1, 3, 8):
+        for show in ('Year to date', 'Month only'):
+            setcells(C5=MON[m - 1], K5=show); w = f'{MON[m - 1]} {show}'; ms = range(1, m + 1) if show[0] == 'Y' else [m]
+            mv = lambda c: sum(g(c, q) for q in ms); end = lambda c: sum(g(c, q) for q in range(m + 1)); profit = -sum(mv(c) for c in codes if c >= 4000)
+            for i, c in enumerate([4000, 5000, None, 6000, 6100, 6200, 6300, 6400, 6500, 6600, 7000]):
+                if c: check(f'{w} {c}', val(D, f'G{17 + i}'), -mv(c) if c == 4000 else mv(c))
+            check(w + ' profit', val(D, 'G28'), profit); check(w + ' profit card', val(D, 'J8'), profit); check(w + ' bank', val(D, 'N8'), end(1000)); check(w + ' owed', val(D, 'R8'), end(1100))
+            check(w + ' assets', val(D, 'G55'), sum(end(c) for c in codes if c < 2000)); check(w + ' debts and capital', val(D, 'G61'), -sum(end(c) for c in codes if 2000 <= c < 4000) - sum(g(c, q) for c in codes if c >= 4000 for q in range(1, m + 1)))
+            last = (dt.date(2025 + m // 12, m % 12 + 1, 1) - dt.timedelta(days=1)); age = defaultdict(float); late = defaultdict(float)
+            for ref, cu, d, due, amt, paid in T['invoices']:
+                if d_(d) <= last and (not paid or d_(paid) > last):
+                    n_ = (last - d_(due)).days; age[0 if n_ <= 0 else 1 if n_ <= 30 else 2 if n_ <= 60 else 3 if n_ <= 90 else 4] += amt
+                    if n_ > 0: late[cu] += amt
+            for i in range(5): check(f'{w} age {i}', val(M, f'D{90 + i}'), age[i])
+            for i, (cu, a) in enumerate(sorted(late.items(), key=lambda x: -x[1])[:8]): check(f'{w} late {i}', val(M, f'J{76 + i}'), a)
+            for i in range(5): check(f'{w} book check {i}', val(M, f'B{99 + i}'), 'OK')
+            for i in range(12): check(f'{w} trend {i}', val(M, f'D{62 + i}'), g(1000, i + 1)); check(f'{w} trend profit {i}', val(M, f'C{62 + i}'), -sum(g(c, i + 1) for c in codes if c >= 4000))
+    check('posted twice', val(M, 'B104'), float(T['twice'])); pivots(3)
+elif which == 'project':
+    T = json.load(open(f'{out}/project-truth.json')); ST = ['Adamawa', 'Borno', 'Yobe']; d_ = dt.date.fromisoformat; qn = lambda s: (d_(s).year - 2025) * 4 + (d_(s).month + 2) // 3
+    R = [(*r, qn(r[1])) for r in T['reports']]
+    for state, q, act in (('All', 7, 3), ('Borno', 7, 4), ('Yobe', 4, 0), ('Adamawa', 1, 2), ('All', 5, 5), ('Borno', 2, 1)):
+        ss = [0, 1, 2] if state == 'All' else [ST.index(state)]; Q = f'{2025 + (q - 1) // 4} Q{(q - 1) % 4 + 1}'
+        setcells(C5=state, K5=Q, S5=T['names'][act]); w = f'{state} {Q}'
+        X = [r for r in R if r[2] in ss and r[8] <= q]; tg = lambda a, sx, z: sum(sum(t[:z]) for a_, s, t in T['plan'] if a_ == a and s in sx); gt = lambda a, sx, z: sum(r[4] + r[5] for r in R if r[3] == a and r[2] in sx and r[8] <= z)
+        for a in range(6):
+            check(f'{w} target {a}', val(M, f'G{8 + a}'), tg(a, ss, q)); check(f'{w} reached {a}', val(M, f'H{8 + a}'), gt(a, ss, q)); check(f'{w} whole {a}', val(M, f'K{8 + a}'), tg(a, ss, 8))
+            if gt(a, ss, q): check(f'{w} women {a}', val(M, f'J{8 + a}'), sum(r[4] for r in X if r[3] == a) / gt(a, ss, q))
+            for s in range(3): t = tg(a, [s], q); check(f'{w} heat {a}{s}', val(M, f'{"BCD"[s]}{47 + a}'), gt(a, [s], q) / t if t else 1)
+        for i in range(8): check(f'{w} line {i}', val(M, f'B{28 + i}'), tg(act, ss, i + 1)); check(f'{w} reached line {i}', val(M, f'C{28 + i}'), gt(act, ss, i + 1) if i < q else None)
+        for l in range(5): check(f'{w} spent {l}', val(M, f'C{39 + l}'), sum(r[4] for r in T['spend'] if r[2] == l and r[1] in ss and qn(r[0]) <= q)); check(f'{w} budget {l}', val(M, f'B{39 + l}'), sum(sum(t[:q]) for l_, s, t in T['budget'] if l_ == l and s in ss))
+        check(w + ' on time', val(D, 'R8'), sum((d_(r[6]) - d_(r[1])).days <= 7 for r in X) / len(X)); check(w + ' checked', val(D, 'V8'), sum(r[7] == 'Yes' for r in X) / len(X)); check(w + ' women', val(D, 'F8'), sum(r[4] for r in X) / sum(r[4] + r[5] for r in X))
+        worst = sorted(((gt(a, [s], q) / tg(a, [s], q)) if tg(a, [s], q) else 1) for a in range(6) for s in ss)
+        for i in range(5): check(f'{w} worst {i}', val(M, f'P{12 + i}'), worst[i])
+        for o in range(4):
+            for k, c in enumerate('BC'): v = [r for r in T['survey'] if r[0] == o and r[1] in ss and r[2] == k]; check(f'{w} survey {o}{c}', val(M, f'{c}{56 + o}'), sum(r[4] for r in v) / sum(r[3] for r in v) if k == 0 or q >= 5 else None)
+    check('twice', val(M, 'B72'), float(T['twice'])); check('tests', val(M, 'B73'), float(T['tests'])); check('not recognised', val(M, 'B76'), 0.0); pivots(3)
+elif which == 'staff':
+    T = json.load(open(f'{out}/staff-truth.json')); d_ = dt.date.fromisoformat
+    PP = [(p[0], p[1], p[2], p[3], d_(p[4]), d_(p[5]) if p[5] else dt.date(2099, 1, 1), p[6], p[7], p[8]) for p in T['people']]
+    for team, y in (('All', 2025), ('Customer Service', 2024), ('Technology', 2022), ('Human Resources', 2023), ('Finance', 2025), ('All', 2022)):
+        setcells(C5=team, K5=y); w = f'{team} {y}'; e = dt.date(y, 12, 31); ok = lambda p, t=team: t in ('All', p[1])
+        at = lambda day, t=team: [p for p in PP if ok(p, t) and p[4] <= day < p[5]]; lf = lambda yy, t=team: [p for p in PP if ok(p, t) and p[5].year == yy]
+        now, gone = at(e), lf(y); check(w + ' staff', val(D, 'B8'), len(now)); turn = lambda t: len(lf(y, t)) / ((len(at(dt.date(y - 1, 12, 31), t)) + len(at(e, t))) / 2)
+        check(w + ' turnover', val(D, 'F8'), turn(team)); check(w + ' new', val(D, 'J8'), sum(ok(p) and p[4].year == y for p in PP)); check(w + ' women', val(D, 'N8'), sum(p[3] == 'Woman' for p in now) / len(now)); check(w + ' pay', val(D, 'R8'), st.median(p[7] for p in now)); check(w + ' score', val(D, 'V8'), st.mean(p[8] for p in now if p[8] is not None))
+        for i in range(48): z = dt.date(2022 + (i + 1) // 12, (i + 1) % 12 + 1, 1) - dt.timedelta(days=1); check(f'{w} {z}', val(M, f'D{32 + i}'), len(at(z)))
+        for i in range(12): check(f'{w} joined {i}', val(M, f'B{82 + i}'), sum(ok(p) and (p[4].year, p[4].month) == (y, i + 1) for p in PP)); check(f'{w} left {i}', val(M, f'C{82 + i}'), sum(p[5].month == i + 1 for p in gone))
+        for i in range(8): r = val(M, f'M{33 + i}'); check(f'{w} {r}', val(M, f'N{33 + i}'), sum(p[6] == r for p in gone))
+        for i, (a, z) in enumerate(((0, 1), (1, 2), (2, 3), (3, 5), (5, 99))): check(f'{w} stay {i}', val(M, f'Q{33 + i}'), sum(a <= (p[5] - p[4]).days / 365.25 < z for p in gone))
+        seen = []
+        for i in range(6):
+            t = val(M, f'G{46 + i}'); seen.append(val(M, f'K{46 + i}')); n_ = at(e, t)
+            for c, v in zip('HIJKLMN', (len(n_), sum(p[1] == t and p[4].year == y for p in PP), len(lf(y, t)), turn(t), sum(p[3] == 'Woman' for p in n_) / len(n_), st.median(p[7] for p in n_), st.mean(p[8] for p in n_ if p[8] is not None))): check(f'{w} {t} {c}', val(M, f'{c}{46 + i}'), v)
+        check(w + ' sorted', seen == sorted(seen, reverse=True), True)
+        for i, l in enumerate(('Junior', 'Officer', 'Senior', 'Manager')):
+            for c, s in (('B', 'Woman'), ('C', 'Man')): v = [p[7] for p in now if p[2] == l and p[3] == s]; check(f'{w} pay {l} {s}', val(M, f'{c}{97 + i}'), st.median(v) if len(v) >= 3 else None)
+    check('twice', val(M, 'B110'), float(T['twice'])); check('not recognised', val(M, 'B111'), 0.0); print('   ', [val(M, f'{c}{r}') for r in range(104, 109) for c in 'AB']); pivots(3)
 else:
-    sys.argv = ['sales.py']
-    import json
     truth = json.load(open(f'{out}/sales-truth.json'))        # the tidy orders, before the mess was added
     clean = {r[1]: r for r in rows('Clean Data', 'P') if r[11] == 1}
     check('orders', len(clean), len(truth['rows']))

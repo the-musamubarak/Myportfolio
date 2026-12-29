@@ -16,8 +16,17 @@ from xlsxwriter.utility import xl_cell_to_rowcol, xl_rowcol_to_cell
 
 import pivot
 
-BG, CARD, LINE, INK, SOFT = '#0B1424', '#13203A', '#2A3C61', '#EAF0FA', '#9DB0CF'
-TEAL, AMBER, BLUE, PINK, VIOLET, GREY, GOLD = '#199E86', '#C98500', '#3987E5', '#D55181', '#9085E9', '#5B6F95', '#FFC857'
+# Each workbook has its own colours. All sets were checked for colour-blind readers on their own background.
+DARK = dict(BG='#0B1424', CARD='#13203A', LINE='#2A3C61', INK='#EAF0FA', SOFT='#9DB0CF', STRIP='#12333F', HEAD='#13203A', TEAL='#199E86', AMBER='#C98500', BLUE='#3987E5', PINK='#D55181', VIOLET='#9085E9', GREY='#5B6F95')
+THEMES = {
+    'accounts': dict(BG='#E9EFEC', CARD='#FFFFFF', LINE='#D3DDD8', INK='#12261F', SOFT='#55675F', STRIP='#D3EBE2', HEAD='#0B4A3A', TEAL='#0E7C5F', AMBER='#C27A00', BLUE='#2F6FC4', PINK='#C23B6B', VIOLET='#7B57C2', GREY='#A3B1AB'),
+    'project': dict(BG='#E8EEF6', CARD='#FFFFFF', LINE='#D2DCE9', INK='#10233B', SOFT='#53657C', STRIP='#D5E5F6', HEAD='#123A63', TEAL='#1F6FB8', AMBER='#D9730D', BLUE='#0F8A6D', PINK='#C23B6B', VIOLET='#7B57C2', GREY='#A5B3C6'),
+    'staff': dict(BG='#180F24', CARD='#271A38', LINE='#48365F', INK='#F3ECFB', SOFT='#BBAAD2', STRIP='#3A2556', HEAD='#33214B', TEAL='#9A7BEA', AMBER='#C98500', BLUE='#2F9E8F', PINK='#DB5C86', VIOLET='#4A8BE8', GREY='#77659A'),
+}
+C = THEMES.get(Path(sys.argv[0]).stem, DARK)
+BG, CARD, LINE, INK, SOFT, STRIP, HEAD = (C[x] for x in ('BG', 'CARD', 'LINE', 'INK', 'SOFT', 'STRIP', 'HEAD'))
+TEAL, AMBER, BLUE, PINK, VIOLET, GREY, GOLD = *(C[x] for x in ('TEAL', 'AMBER', 'BLUE', 'PINK', 'VIOLET', 'GREY')), '#FFC857'   # TEAL is the main colour, PINK marks bad news
+GOOD, WARN, BAD = ('#5FD3BC', '#FFC857', '#FF8FB0') if BG in (DARK['BG'], THEMES['staff']['BG']) else ('#0E7C5F', '#8A5A00', '#B3254F')
 FONT, BLOCK, GAP = 'Arial', 66, 14          # a dashboard is 6 blocks of 3 columns, with a narrow gap between
 AUTHOR = 'Musa Mubarak Abdulaziz'
 
@@ -37,6 +46,7 @@ xlsxwriter.chart.Chart._write_num_cache = _num_cache
 
 
 class Book:
+    HEAD = HEAD
     def __init__(self, path, title, cache):
         self.wb = xlsxwriter.Workbook(path)
         self.wb.set_properties({'title': title, 'author': AUTHOR, 'company': 'themusamubarak.name.ng'})
@@ -77,7 +87,7 @@ class Book:
         if note:
             ws.write(0, 0, note, self.fmt(italic=True, font_color='#5B6B85'))
             top = 1
-        head = self.fmt(bold=True, font_color='#FFFFFF', bg_color=CARD, text_wrap=True, bottom=2, bottom_color=TEAL)
+        head = self.fmt(bold=True, font_color='#FFFFFF', bg_color=HEAD, text_wrap=True, bottom=2, bottom_color=TEAL)
         for c, (h, w, nf, _) in enumerate(cols):
             ws.set_column(c, c, w, self.fmt(num_format=nf) if nf else self.fmt())
         ws.set_row(top, 32)
@@ -113,7 +123,7 @@ class Book:
                 ws.merge_range(r, 0, r, len(widths) - 1, v, self.fmt(text_wrap=True, valign='top'))
                 ws.set_row(r, 15 * (1 + len(v) // int(sum(widths) * 0.95)))
             else:
-                f = (self.fmt(bold=True, font_color='#FFFFFF', bg_color=CARD, text_wrap=True) if kind == 'head'
+                f = (self.fmt(bold=True, font_color='#FFFFFF', bg_color=HEAD, text_wrap=True) if kind == 'head'
                      else self.fmt(text_wrap=True, valign='top', align='left', bottom=1, bottom_color='#D9E0EC'))
                 for c, x in enumerate(v):
                     self.put(ws, (r, c), x, f)
@@ -122,9 +132,9 @@ class Book:
         return ws
 
     # ---------- dashboards ----------
-    def dashboard(self, title, subtitle, last_row):
+    def dashboard(self, title, subtitle, last_row, tabs=('Pivot Tables', 'Clean Data', 'Raw Data', 'Model')):
         ws = self.ws = self.sheet('Dashboard')
-        for name in ('Pivot Tables', 'Clean Data', 'Raw Data', 'Model'):      # sets the order of the tabs
+        for name in tabs:      # sets the order of the tabs
             self.sheet(name)
         ws.set_tab_color(TEAL)
         ws.hide_gridlines(2)
@@ -175,7 +185,7 @@ class Book:
         for i, h in enumerate((26, 38, 20, 36)):
             ws.set_row_pixels(r + i, h)
         self.merge(r, c, c + 2, label, self.fmt(font_color=SOFT, bg_color=CARD, top=5, top_color=colour, indent=1))
-        self.merge(r + 1, c, c + 2, value, self.fmt(bold=True, font_size=21, font_color='#FFFFFF', bg_color=CARD, num_format=nf, align='left', indent=1))
+        self.merge(r + 1, c, c + 2, value, self.fmt(bold=True, font_size=21, font_color=INK, bg_color=CARD, num_format=nf, align='left', indent=1))
         self.merge(r + 2, c, c + 2, note, self.fmt(font_size=9, font_color=SOFT, bg_color=CARD, indent=1, shrink=True))
         self.merge(r + 3, c, c + 2, None, self.fmt(bg_color=CARD))
         if spark:   # a small chart, not a sparkline, so it shows in every spreadsheet program
@@ -186,7 +196,7 @@ class Book:
 
     def strip(self, r, v):
         self.ws.set_row_pixels(r, 34)
-        self.merge(r, 1, 23, v, self.fmt(bold=True, font_size=11, font_color=INK, bg_color='#12333F', left=5, left_color=TEAL, indent=1))
+        self.merge(r, 1, 23, v, self.fmt(bold=True, font_size=11, font_color=INK, bg_color=STRIP, left=5, left_color=TEAL, indent=1))
 
     def panel(self, r1, r2, b1, b2, title, note=None):
         """A card from row r1 to r2 across blocks b1..b2. The chart or table goes under the title and note."""
@@ -200,6 +210,19 @@ class Book:
         if note:
             self.merge(r1 + 1, c1, c2, note, self.fmt(font_size=9, font_color=SOFT, bg_color=CARD, indent=1))
         return c1, c2, (b2 - b1 + 1) * (3 * BLOCK + GAP) - GAP
+
+    def grid(self, r, n, cols, strong=()):
+        """A table on the dashboard. cols: (first column, last column, header, row -> formula, format). strong: rows in bold."""
+        for c1, c2, h, v, k in cols:
+            al = k.get('align', 'left')
+            self.merge(r, c1, c2, h, self.fmt(bold=True, font_size=9, font_color=SOFT, bg_color=CARD, bottom=1, bottom_color=LINE, align=al, indent=0 if al == 'center' else 1))
+            for i in range(n):
+                self.merge(r + 1 + i, c1, c2, v(i), self.fmt(**{'font_color': INK, 'bg_color': CARD, 'align': al, 'indent': 0 if al == 'center' else 1, **k, **({'bold': True, 'bg_color': STRIP} if i in strong else {})}))
+
+    def colour(self, r1, r2, c, rules):
+        """Colour the text of cells by their value. rules: (criteria, value, colour)."""
+        for how, v, col in rules:
+            self.ws.conditional_format(r1, c, r2, c, {'type': 'cell', 'criteria': how, 'value': v, 'format': self.wb.add_format({'font_color': col})})
 
     def chart(self, kind, sub=None):
         return self.wb.add_chart({'type': kind, **({'subtype': sub} if sub else {})})
@@ -228,6 +251,26 @@ def time_axis(every=1):
 
 def label(colour=INK, **k):
     return {'value': True, 'font': {'name': FONT, 'size': 9, 'color': colour}, **k}
+
+
+MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+def clean_date(ref):
+    """A real date from a date, or from text such as 05/01/2025, 2025-01-05 or 05 Jan 2025."""
+    t, names = f'TRIM({ref})', '{' + ','.join(f'"{m}"' for m in MON) + '}'
+    return (f'IF({t}="","",IF(ISNUMBER({ref}),{ref},IF(MID({t},5,1)="-",DATE(LEFT({t},4),MID({t},6,2),RIGHT({t},2)),IF(MID({t},3,1)="/",DATE(RIGHT({t},4),MID({t},4,2),LEFT({t},2)),'
+            f'DATE(RIGHT({t},4),MATCH(MID({t},4,3),{names},0),LEFT({t},2))))))')
+
+
+def clean_number(ref, blank='0'):
+    """A number from a number, or from text such as ₦12,500 or 1,200 NGN."""
+    return f'IF(TRIM({ref})="",{blank},IF(ISNUMBER({ref}),{ref},VALUE(TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({ref},"₦",""),"NGN",""),",","")))))'
+
+
+def clean_name(ref, right, typed, fixed):
+    """The correct spelling, from the correct list or from a list of known misspellings."""
+    return f'IFERROR(INDEX({right},MATCH(TRIM({ref}),{right},0)),IFERROR(INDEX({fixed},MATCH(TRIM({ref}),{typed},0)),"CHECK"))'
 
 
 def frame(cache, headers, n):

@@ -59,14 +59,14 @@ def write_sheet(book, df, pivots, tab):
         r0, c0 = xl_cell_to_rowcol(p['at'])
         grid, head, rows, cols = layout(p, df)
         p['ref'] = xl_range(r0, c0, r0 + len(grid) - 1, c0 + len(grid[0]) - 1)
-        ws.write(3, c0, p['title'], F(bold=True, font_size=12, font_color='#157A68'))
+        ws.write(3, c0, p['title'], F(bold=True, font_size=12, font_color='#1D4E89'))
         if p.get('page'):
             ws.write(r0 - 2, c0, p['page'], F(bold=True))
             ws.write(r0 - 2, c0 + 1, '(All)', F())
         for i, line in enumerate(grid):
             top, last = i < head, line[0] == 'Grand Total'
             for j, v in enumerate(line):
-                k = dict(font_color='#FFFFFF', bg_color='#13203A', bold=True) if top else dict(bold=True, bg_color='#DCEBE8', top=1) if last else dict(bottom=1, bottom_color='#E3E8F1')
+                k = dict(font_color='#FFFFFF', bg_color=book.HEAD, bold=True) if top else dict(bold=True, bg_color='#E4EBF2', top=1) if last else dict(bottom=1, bottom_color='#E3E8F1')
                 if j and not top:
                     k['num_format'] = '#,##0' if p['data'][0 if cols else j - 1][3] == 3 else '0.0%' if p['data'][0 if cols else j - 1][3] == 10 else '0'
                 if top and j:
