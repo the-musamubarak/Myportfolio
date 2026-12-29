@@ -292,3 +292,7 @@ select { display: block; margin-top: .3rem; min-width: 13rem; padding: .7rem .8r
 .versions dl { width: 100%; margin: 1.2rem 0; } .versions dl div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .8rem; padding: .6rem 0; border-top: 1px solid var(--navy-3); }
 .versions dt { color: var(--light); } .versions dd { margin: 0; } .versions > div > a { margin-top: auto; } .versions p + a { padding-top: .8rem; }
 @media (max-width: 760px) { .versions { grid-template-columns: minmax(0, 1fr); } .project + .versions { margin-top: 0; } }
+
+/* Excel workbooks */
+.sheets { margin-bottom: 3.5rem; } .sheets .card img { object-position: top; } .sheets .sample { align-self: flex-start; margin-bottom: .6rem; }
+.book { scroll-margin-top: 5rem; } .book h2 { color: var(--accent); } .book h3 { margin-top: 2rem; } .book h3 + ul { margin-top: .6rem; } .book strong { color: var(--light); } .book .actions { margin-top: 2rem; } .book .sample { margin-bottom: .8rem; }
