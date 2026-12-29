@@ -6,6 +6,7 @@ formulas after the first pass, and the second pass stores those results so previ
 import json
 import subprocess
 import sys
+from datetime import datetime, time as dtime
 from pathlib import Path
 
 import openpyxl
@@ -21,12 +22,16 @@ DARK = dict(BG='#0B1424', CARD='#13203A', LINE='#2A3C61', INK='#EAF0FA', SOFT='#
 THEMES = {
     'accounts': dict(BG='#E9EFEC', CARD='#FFFFFF', LINE='#D3DDD8', INK='#12261F', SOFT='#55675F', STRIP='#D3EBE2', HEAD='#0B4A3A', TEAL='#0E7C5F', AMBER='#C27A00', BLUE='#2F6FC4', PINK='#C23B6B', VIOLET='#7B57C2', GREY='#A3B1AB'),
     'project': dict(BG='#E8EEF6', CARD='#FFFFFF', LINE='#D2DCE9', INK='#10233B', SOFT='#53657C', STRIP='#D5E5F6', HEAD='#123A63', TEAL='#1F6FB8', AMBER='#D9730D', BLUE='#0F8A6D', PINK='#C23B6B', VIOLET='#7B57C2', GREY='#A5B3C6'),
+    'loans': dict(BG='#0B1F1A', CARD='#14302A', LINE='#2C5247', INK='#EAF6F1', SOFT='#9FC0B4', STRIP='#1D4639', HEAD='#1A3F34', TEAL='#2FA37C', AMBER='#C98500', BLUE='#4A8BE8', PINK='#DB5C86', VIOLET='#9A7BEA', GREY='#5F8779'),
+    'delivery': dict(BG='#F3ECE4', CARD='#FFFFFF', LINE='#E3D8CC', INK='#2E1B0E', SOFT='#735F50', STRIP='#FBE2CD', HEAD='#5A2A0C', TEAL='#C2570C', AMBER='#2F6FC4', BLUE='#0E7C5F', PINK='#C23B6B', VIOLET='#7B57C2', GREY='#B7A899'),
+    'school': dict(BG='#ECE8F6', CARD='#FFFFFF', LINE='#DAD3EA', INK='#221540', SOFT='#655A80', STRIP='#E0D7F5', HEAD='#3B2673', TEAL='#6D4BC0', AMBER='#C27A00', BLUE='#0E7C5F', PINK='#C23B6B', VIOLET='#2F6FC4', GREY='#ADA4C2'),
+    'clinic': dict(BG='#E2EFF1', CARD='#FFFFFF', LINE='#CDDFE2', INK='#0C2C33', SOFT='#4F6A70', STRIP='#CFE8EC', HEAD='#0B4651', TEAL='#0088A3', AMBER='#D9730D', BLUE='#7B57C2', PINK='#C23B6B', VIOLET='#7B57C2', GREY='#9DB5BA'),
     'staff': dict(BG='#180F24', CARD='#271A38', LINE='#48365F', INK='#F3ECFB', SOFT='#BBAAD2', STRIP='#3A2556', HEAD='#33214B', TEAL='#9A7BEA', AMBER='#C98500', BLUE='#2F9E8F', PINK='#DB5C86', VIOLET='#4A8BE8', GREY='#77659A'),
 }
 C = THEMES.get(Path(sys.argv[0]).stem, DARK)
 BG, CARD, LINE, INK, SOFT, STRIP, HEAD = (C[x] for x in ('BG', 'CARD', 'LINE', 'INK', 'SOFT', 'STRIP', 'HEAD'))
 TEAL, AMBER, BLUE, PINK, VIOLET, GREY, GOLD = *(C[x] for x in ('TEAL', 'AMBER', 'BLUE', 'PINK', 'VIOLET', 'GREY')), '#FFC857'   # TEAL is the main colour, PINK marks bad news
-GOOD, WARN, BAD = ('#5FD3BC', '#FFC857', '#FF8FB0') if BG in (DARK['BG'], THEMES['staff']['BG']) else ('#0E7C5F', '#8A5A00', '#B3254F')
+GOOD, WARN, BAD = ('#5FD3BC', '#FFC857', '#FF8FB0') if BG in (DARK['BG'], THEMES['staff']['BG'], THEMES['loans']['BG']) else ('#0E7C5F', '#8A5A00', '#B3254F')
 FONT, BLOCK, GAP = 'Arial', 66, 14          # a dashboard is 6 blocks of 3 columns, with a narrow gap between
 AUTHOR = 'Musa Mubarak Abdulaziz'
 
@@ -240,6 +245,71 @@ class Book:
         ch.set_size({'width': width - 12, 'height': height})
         self.ws.insert_chart(r, 1 + 4 * b1, ch, {'x_offset': 6, 'y_offset': 2, 'object_position': 2, 'description': alt})
 
+    def model(self, **widths):
+        """The working sheet. Returns put(cell, value, number format, array), title(cell, heading, ...) and rank(...)."""
+        M = self.sheet('Model')
+        M.set_tab_color(AMBER)
+        M.hide_gridlines(2)
+        M.set_column('A:Z', 13, self.fmt())
+        for c, w in widths.items():
+            M.set_column(f'{c}:{c}', w, self.fmt())
+        M.write('A1', 'Working sheet behind the dashboard. Change the gold cells on the Dashboard, not this sheet.', self.fmt(bold=True))
+
+        def put(c, v, nf=None, array=False):
+            self.put(M, c, v, self.fmt(num_format=nf) if nf else self.fmt(), array)
+
+        def title(c, *heads):
+            r, c0 = xl_cell_to_rowcol(c)
+            for i, h in enumerate(heads):
+                if h:
+                    M.write(r, c0 + i, h, self.fmt(bold=True, font_color='#FFFFFF', bg_color=HEAD, text_wrap=True))
+
+        def rank(at, n, key, cols, big=True):
+            """Copy the n largest (or smallest) rows. key: (column, first row, last row). cols: (from, to, number format)."""
+            k, a, z = key
+            for i in range(n):
+                where = f"MATCH({'LARGE' if big else 'SMALL'}(${k}${a}:${k}${z},{i + 1}),${k}${a}:${k}${z},0)"
+                for src, to, nf in cols:
+                    put(f'{to}{at + i}', f'=INDEX(${src}${a}:${src}${z},{where})', nf)
+        return put, title, rank
+
+    def lists(self, note, cols):
+        """cols: (column letter, width, heading, values, number format)."""
+        l = self.sheet('Lists')
+        l.set_tab_color(GREY)
+        l.hide_gridlines(2)
+        l.write('A1', note, self.fmt(bold=True))
+        for c, w, h, v, nf in cols:
+            l.set_column(f'{c}:{c}', w, self.fmt())
+            l.write(f'{c}3', h, self.fmt(bold=True, font_color='#FFFFFF', bg_color=HEAD, text_wrap=True))
+            for i, x in enumerate(v):
+                self.put(l, f'{c}{4 + i}', x, self.fmt(**({'num_format': nf} if nf else {})))
+
+    def raw(self, cols, rows):
+        """The untouched data. Real dates and times keep their type."""
+        ws = self.table('Raw Data', [(h, w, None, None) for h, w in cols], [[None if isinstance(x, (datetime, dtime)) else x for x in r] for r in rows], 'tblRaw')
+        for i, r in enumerate(rows, 1):
+            for c, x in enumerate(r):
+                if isinstance(x, (datetime, dtime)):
+                    ws.write_datetime(i, c, x, self.fmt(num_format='dd/mm/yyyy' if isinstance(x, datetime) else 'hh:mm'))
+
+    def words(self, r, c1, c2, lines, size=9):
+        for i, t in enumerate(lines):
+            self.merge(r + i, c1, c2, t, self.fmt(font_color=INK, bg_color=CARD, indent=1, font_size=size))
+
+    def log(self, steps):
+        self.notes('Cleaning Log', 'Cleaning log', [('p', 'Every row of Clean Data is a formula on the same row of Raw Data. The counts are live.'), ('head', ['Step', 'Rows', 'Problem', 'Column', 'How it was fixed'])]
+                   + [('row', [i, *x]) for i, x in enumerate(steps, 1)], widths=(6, 8, 44, 18, 80))
+
+    def heat(self, r1, r2, spans, rules):
+        """Colour whole cells. spans: (first column, last column). rules: (criteria, value, fill, text)."""
+        for a, z in spans:
+            for how, v, bg, fg in rules:
+                self.ws.conditional_format(r1, a, r2, z, {'type': 'formula', 'criteria': f'={xl_rowcol_to_cell(r1, a, False, True)}{how}{v}', 'stop_if_true': True, 'format': self.wb.add_format({'bg_color': bg, 'font_color': fg})})
+
+    def bars(self, r1, r2, c, colour, top):
+        self.ws.conditional_format(r1, c, r2, c, {'type': 'data_bar', 'bar_solid': True, 'bar_color': colour, 'bar_border_color': colour, 'min_type': 'num', 'min_value': 0, 'max_type': 'num', 'max_value': top, 'data_bar_2010': True})
+
     def save(self):
         self.wb.close()
 
@@ -271,6 +341,20 @@ def clean_number(ref, blank='0'):
 def clean_name(ref, right, typed, fixed):
     """The correct spelling, from the correct list or from a list of known misspellings."""
     return f'IFERROR(INDEX({right},MATCH(TRIM({ref}),{right},0)),IFERROR(INDEX({fixed},MATCH(TRIM({ref}),{typed},0)),"CHECK"))'
+
+
+def typed_date(d, rng):
+    """A date the way different people type it."""
+    if d is None:
+        return None
+    x = rng.random()
+    return datetime(d.year, d.month, d.day) if x < .62 else d.strftime('%d/%m/%Y') if x < .84 else d.strftime('%Y-%m-%d') if x < .94 else d.strftime('%d %b %Y')
+
+
+def typed_name(s, wrong, rng):
+    """A name typed correctly, with stray spaces or capitals, or as one of its known misspellings."""
+    x, known = rng.random(), [k for k, v in wrong.items() if v == s]
+    return s if x < .78 else rng.choice([f' {s}', f'{s} ', s.upper(), s.lower()]) if x < .9 or not known else rng.choice(known)
 
 
 def frame(cache, headers, n):
